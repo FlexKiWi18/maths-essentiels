@@ -1,0 +1,2946 @@
+	\documentclass[12]{article}%indispensable
+
+%-----début préambule-----
+\usepackage{hyperref}
+
+\title{\LARGE\textbf{Les indispensables en mathématiques}}
+\author{\href{https://github.com/FlexKiWi18}{FlexKiWi\_}}
+\date{22/03/2025}
+
+% Packages utiles pour les maths
+\usepackage{mathtools, amsmath, amssymb, amsthm, amsfonts}  % Symboles et environnements mathématiques
+\usepackage[french]{babel} % Langue
+\usepackage[utf8]{inputenc} % Encodage
+\usepackage[T1]{fontenc} % Encodage
+\usepackage{hyperref} % Pour les liens hypertexts
+\usepackage{xcolor} % Couleur
+\usepackage[a4paper, margin=1in]{geometry} % Ajuste les marges à 1 pouce
+\usepackage{longtable}
+\usepackage{graphicx} % Ajouter des images
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{amsmath} % Pour les symboles mathématiques avancés
+\usepackage{amsfonts} % Pour les polices de mathématiques
+\usepackage{amssymb}  % Pour les symboles supplémentaires
+\usepackage{multicol}
+
+\usepackage[utf8]{inputenc}
+\usepackage{array}
+
+\usepackage{amsmath, amssymb}
+\usepackage{array, multirow}
+\usepackage{geometry}
+
+% Les macros
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+
+
+\renewcommand{\arraystretch}{2} % Hauteur des cellules des tableaux
+
+\setlength{\tabcolsep}{15pt} % Largeur des cellules
+\setlength{\parindent}{0pt}
+
+\setlist[itemize]{topsep=10pt, itemsep=10pt} % Ajuste les espacements des listes
+
+% Environnement
+\theoremstyle{plain}
+\newtheorem{thrm}{Théorème}
+
+\theoremstyle{definition}
+\newtheorem{deff}{Définition}
+
+\theoremstyle{remark}
+\newtheorem{ex}{Exemple}
+\newtheorem{rem}{Remarque}
+
+%-----fin préambule-----
+
+\begin{document}
+
+\maketitle
+\newpage
+
+\large
+\tableofcontents
+
+\newpage
+\section{Les ensembles de nombres}
+
+\begin{itemize}
+	\item \textbf{Les entiers naturels} $\mathbb{N}$ :
+	\begin{itemize}
+		\item Ce sont les nombres utilisés pour compter.
+		\item Exemples : $0, 1, 25$
+		\item Particularités : pas de nombres négatifs ni de fractions. 
+		Selon les conventions, $\mathbb{N}$ commence à $0$ ou à $1$.
+	\end{itemize}
+	
+	\item \textbf{Les entiers relatifs} $\mathbb{Z}$ :
+	\begin{itemize}
+		\item Ils regroupent les entiers positifs, nuls et négatifs.
+		\item Exemples : $-3, 0, 7$
+		\item Particularités : permettent de représenter les dettes, températures négatives, etc.
+	\end{itemize}
+	
+	\item \textbf{Les nombres décimaux} $\mathbb{D}$ :
+	\begin{itemize}
+		\item Ce sont les nombres rationnels qui possèdent une écriture décimale finie. Un nombre décimal peut s'écrire comme une fraction dont le dénominateur est une puissance de $10$, puis simplifiée, 
+		par exemple $3,25 = \tfrac{325}{100} = \tfrac{13}{4}$. Donc $\boldsymbol{\dfrac{a}{10^n}}$
+		\item Exemples : $1{,}5, \; -3{,}25, \; 7$
+		\item Particularités : c’est un sous-ensemble de $\mathbb{Q}$.
+		Par exemple $\tfrac{1}{2} = 0.5 \in \mathbb{D}$ mais 
+		$\tfrac{1}{3} = 0.333\ldots \notin \mathbb{D}$.
+	\end{itemize}
+	
+	\item \textbf{Les nombres rationnels} $\mathbb{Q}$ :
+	\begin{itemize}
+		\item Ce sont les nombres qui s’écrivent comme une fraction de deux entiers, avec un dénominateur non nul.
+		\item Exemples : $\frac{1}{2}, -\frac{7}{3}, 5$
+		\item Particularités : tout entier est rationnel (car $5 = \tfrac{5}{1}$).
+	\end{itemize}
+	
+	\item \textbf{Les nombres réels} $\mathbb{R}$ :
+	\begin{itemize}
+		\item Ils regroupent les rationnels et les irrationnels (qui ne s’écrivent pas comme fraction).
+		\item Exemples : $\pi, \sqrt{2}, -3.14$
+		\item Particularités : ensemble continu, utilisé pour représenter les mesures (longueurs, temps, etc.).
+	\end{itemize}
+	
+	\item \textbf{Les nombres complexes} $\mathbb{C}$ :
+	\begin{itemize}
+		\item Ce sont les nombres de la forme $a+bi$ avec $a,b \in \mathbb{R}$ et $i^2 = -1$.
+		\item Exemples : $2+i, -3i, 5$
+		\item Particularités : ils permettent de résoudre toutes les équations polynomiales 
+		(ex. $x^2+1=0$).
+	\end{itemize}
+\end{itemize}
+
+\bigskip
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.5\linewidth]{images/ensembles}
+	\caption{Résumé des inclusions}
+	\label{fig:ensembles}
+\end{figure}
+
+
+\subsection{Classification des nombres}
+
+\begin{itemize}
+	\item \textbf{Nombres rationnels} $\mathbb{Q}$ :
+	\begin{itemize}
+		\item Définition : nombres qui s’écrivent comme $\tfrac{p}{q}$ avec $p, q \in \mathbb{Z}$ et $q \neq 0$.
+		\item Exemples : $\tfrac{1}{2}, -\tfrac{7}{3}, 5$
+		\item Particularités : ensemble \textit{dénombrable}, dense dans $\mathbb{R}$ (entre deux réels, il existe toujours un rationnel).
+	\end{itemize}
+	
+	\item \textbf{Nombres irrationnels} $\mathbb{R}\setminus\mathbb{Q}$ :
+	\begin{itemize}
+		\item Définition : réels qui ne s’écrivent pas comme fraction de deux entiers.
+		\item Exemples : $\pi, \sqrt{2}, e$
+		\item Particularités : écriture décimale illimitée et non périodique.
+	\end{itemize}
+	
+	\item \textbf{Nombres constructibles} :
+	\begin{itemize}
+		\item Définition : nombres réels que l’on peut construire à la règle et au compas à partir de $0$ et $1$.
+		\item Exemples : $\sqrt{2}, \tfrac{3}{2}, \tfrac{1}{\sqrt{5}}$
+		\item Particularités : sous-ensemble de $\mathbb{R}$ lié à la géométrie (problèmes classiques grecs).
+	\end{itemize}
+	
+	\item \textbf{Nombres algébriques} :
+	\begin{itemize}
+		\item Définition : solutions d’équations polynomiales à coefficients entiers.
+		\item Exemples : $\sqrt{2}$ (solution de $x^2-2=0$), $\tfrac{1}{2}$ (solution de $2x-1=0$), $i$ (solution de $x^2+1=0$).
+		\item Particularités : $\mathbb{Q} \subset \mathbb{A} \subset \mathbb{C}$ où $\mathbb{A}$ est l’ensemble des algébriques.
+	\end{itemize}
+	
+	\item \textbf{Nombres transcendants} :
+	\begin{itemize}
+		\item Définition : réels (ou complexes) qui ne sont racine d’aucune équation polynomiale à coefficients entiers.
+		\item Exemples : $\pi, e$
+		\item Particularités : ils sont plus « rares » mais en fait ils sont très nombreux (ensemble non dénombrable, contrairement aux algébriques).
+	\end{itemize}
+\end{itemize}
+
+\bigskip
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.5\linewidth]{images/Irrationnels}
+	\caption{Résumé des inclusions}
+	\label{fig:irrationnels}
+\end{figure}
+
+
+\newpage
+\section{Vocabulaires}
+\subsection*{Fonction injective}
+
+Une fonction \( f : A \to B \) est \textbf{injective} si :
+
+\[
+f(x_1) = f(x_2) \Rightarrow x_1 = x_2
+\]
+
+\begin{itemize}[label=--]
+	\item Cela signifie que deux éléments différents de \( A \) ont des images différentes.
+	\item Pas de doublons dans les images.
+\end{itemize}
+
+\textbf{Exemple :} \( f(x) = 2x \) est injective sur \( \mathbb{R} \).  
+\( f(x) = x^2 \) ne l'est pas, car \( f(2) = f(-2) = 4 \).
+
+\vspace{0.5cm}
+
+\subsection*{Fonction surjective}
+
+Une fonction \( f : A \to B \) est \textbf{surjective} si :
+
+\[
+\forall y \in B, \ \exists x \in A \text{ tel que } f(x) = y
+\]
+
+\begin{itemize}[label=--]
+	\item Toutes les valeurs possibles dans \( B \) sont atteintes.
+\end{itemize}
+
+\textbf{Exemple :} \( f(x) = x^3 \) est surjective sur \( \mathbb{R} \).  
+\( f(x) = e^x \) ne l'est pas sur \( \mathbb{R} \), car son image est strictement positive.
+
+\vspace{0.5cm}
+
+\subsection*{Fonction bijective}
+
+Une fonction est \textbf{bijective} si elle est à la fois \textbf{injective et surjective}.
+
+\begin{itemize}[label=--]
+	\item Elle associe chaque élément de \( A \) à un unique élément de \( B \), et couvre tout \( B \).
+	\item Elle possède une \textbf{fonction réciproque} \( f^{-1} \).
+\end{itemize}
+
+\textbf{Exemple :} \( f(x) = x + 3 \) est bijective sur \( \mathbb{R} \).
+
+\vspace{0.5cm}
+
+\subsection*{Fonction réversible}
+
+Une fonction est \textbf{réversible} si on peut revenir en arrière, c'est-à-dire s’il existe une fonction inverse \( f^{-1} \) telle que :
+
+\[
+f^{-1}(f(x)) = x
+\quad \text{et} \quad
+f(f^{-1}(y)) = y
+\]
+
+\textbf{Remarque :} Une fonction est réversible si et seulement si elle est bijective.
+
+\vspace{0.5cm}
+
+\subsection*{Fonction différentiable}
+
+Une fonction est \textbf{différentiable} si elle admet une dérivée, c’est-à-dire si elle est "lisse", sans saut ni point anguleux.
+
+\textbf{Exemples :}
+\begin{itemize}[label=--]
+	\item \( f(x) = \sin(x) \) est différentiable partout.
+	\item \( f(x) = |x| \) n'est pas différentiable en \( x = 0 \), car elle présente une pointe.
+\end{itemize}
+
+\newpage
+\section{Nombres premiers}
+
+\subsection{Décomposition en facteurs premiers}
+
+\newpage
+\section{Les fractions}
+\large
+\begin{itemize}
+	\item \textbf{Addition :} \( \boxed{\dfrac{a}{b} + \dfrac{c}{d} = \dfrac{a \times d + b \times c}{b \times d}} \)
+	\item \textbf{Soustraction :} \( \dfrac{a}{b} - \dfrac{c}{d} = \dfrac{a \times d - b \times c}{b \times d} \)
+	\item \textbf{Multiplication :} \( \dfrac{a}{b} \times \dfrac{c}{d} = \dfrac{a \times c}{b \times d} \)
+	\item \textbf{Division :} \( \dfrac{a}{b} \div \dfrac{c}{d} = \dfrac{a}{b} \times \dfrac{d}{c} = \dfrac{a \times d}{b \times c} \)
+	\item \textbf{Simplification :} \( \dfrac{a \times k}{b \times k} = \dfrac{a}{b}, \quad k \neq 0 \)
+	\item \textbf{Puissance :} \( \left (\dfrac{a}{b}\right )^{n} = \dfrac{a^{n}}{b^{n}} \)
+	\item \textbf{Inverse :} \( \dfrac{1}{a} = a^{-1} \)
+\end{itemize}
+\newpage
+
+\section{Les puissances}
+\large
+\begin{itemize}
+	\item \textbf{Produit :} \( \boxed{a^{n}\times a^{m} = a^{n+m}} \)
+	\item \textbf{Inverse :} \( \boxed{\frac{1}{a^{n}} = a^{-n}} \)
+	\item \textbf{Quotient :} \( \boxed{\frac{a^{n}}{a^{m}} = a^{n-m}} \)
+	\item \textbf{Puissance d'un quotient :} \( \boxed{\left( \frac{a}{b} \right)^n = \frac{a^n}{b^n}} \)
+	\item \textbf{Puissance de puissance :} \( \boxed{(a^{n})^{m}=a^{n\times m}} \)
+	\item \textbf{Exposants identiques :} \( \boxed{a^{n} \times b^{n} = (ab)^{n}} \)
+	\item \textbf{Exposant fractionnaire :} \( \boxed{a^{\frac{m}{n}} = \sqrt[n]{a^m}} \)
+	\item Pour $n$ \textbf{impair} \( \boxed{(-a)^{n} = -a^{n}} \)
+	\item Pour $n$ \textbf{pair} \( \boxed{(-a)^{n} = a^{n}} \)
+	\item \( \boxed{a^{0} = 1} \)
+\end{itemize}
+\newpage
+
+\section{Les identités remarquables}
+\large
+\subsection{Puissance 2}
+\begin{itemize}
+	\item \(\boxed{(a + b)^2 = a^2 + 2ab + b^2} \)
+	\item \(\boxed{(a - b)^2 = a^2 - 2ab + b^2} \)
+	\item \(\boxed{(a + b)(a - b) = a^2 - b^2} \)
+	\item \(\boxed{a^2 + b^2 = (a + b)^2 - 2ab}\)
+\end{itemize}
+
+\subsection{Puissance 3}
+\begin{itemize}
+	\item \(\boxed{(a + b)^3 = a^3 + 3a^2b + 3ab^2 + b^3}\)
+	\item \(\boxed{(a - b)^3 = a^3 - 3a^2b + 3ab^2 - b^3}\)
+	\item \(\boxed{a^3 + b^3 = (a + b)(a^2 - ab + b^2)}\)
+	\item \(\boxed{a^3 - b^3 = (a - b)(a^2 + ab + b^2)}\)
+\end{itemize}
+\newpage
+
+\section{Les racines}
+\large
+\begin{itemize}
+	\item \textbf{Produit :} \( \boxed{\sqrt{ab} = \sqrt{a} \times \sqrt{b}} \)
+	\item \textbf{Quotient :} \( \boxed{\sqrt{\frac{a}{b}} = \frac{\sqrt{a}}{\sqrt{b}}} \)
+	\item \textbf{Racine d'une puissance :} \( \boxed{\sqrt[n]{a^m} = a^{\frac{m}{n}}} \)
+	\item \textbf{Produit de racines :} \( \boxed{\sqrt{a} \times \sqrt{b} = \sqrt{ab}} \)
+	\item \textbf{Racine d'un carré parfait :} \( \boxed{\sqrt{a^2} = |a|} \)
+	\item \textbf{Racine carrée de zéro :} \( \boxed{\sqrt{0} = 0} \)
+	\item \textbf{Racine carrée d'un nombre négatif (complexe) :} \( \boxed{\sqrt{-a} = i \sqrt{a} \quad \text{(si \(a > 0\))}} \)
+	\item \textbf{Racine carrée d'une somme :} \( \boxed{\sqrt{a + b} \neq \sqrt{a} + \sqrt{b}} \)
+	\item \textbf{Limites :}
+	\begin{itemize}
+		\item \( \boxed{\lim\limits_{x \to 0^{+}} \sqrt{x} = 0} \)
+		\item \( \boxed{\lim\limits_{x \to +\infty} \sqrt{x} = +\infty} \)
+	\end{itemize}
+\end{itemize}
+\newpage
+
+\section{Exponentielles et logarithme}
+\large
+\begin{itemize}
+	\item \textbf{Produit :} \( \boxed{ln(ab) = ln(a) + ln(b)} \)
+	\item \textbf{Division :} \( \boxed{ln\left (\frac{a}{b}\right ) = ln(a) - ln(b)} \)
+	\item \textbf{Propriété 1 :} \( \boxed{ln(a^{n}) = nln(a)} \)
+	\item \textbf{Propriété 2 :} \( \boxed{ln\left (\sqrt{a}\right ) = \frac{1}{2}ln(a)} \)
+	\item \textbf{Propriété 3 :} \( \boxed{ln\left (\frac{1}{b}\right ) = -ln(b)} \)
+	\item \textbf{Propriété 4 :} \( \boxed{ln(e^{x}) = x} \)
+	\item \textbf{Propriété 5 :} \( \boxed{e^{ln(x)} = x} \)
+	\item \textbf{Propriété 6 :} \( \boxed{a^{b} = e^{b\ln(a)}} \)
+	\item \textbf{Limites :}
+	\begin{itemize}
+		\item \( \boxed{\lim\limits_{x \to +\infty} e^{x} = +\infty} \)
+		\item \( \boxed{\lim\limits_{x \to -\infty} e^{x} = 0} \)
+		
+		\item \( \boxed{\lim\limits_{x \to 0^{+}} ln(x) = -\infty} \)
+		\item \( \boxed{\lim\limits_{x \to -\infty} ln(x) = +\infty} \)
+	\end{itemize}
+\end{itemize}
+
+\newpage
+\section{Trigonométrie}
+\subsection{Propriétés}
+\begin{figure}[h] % h = ici, t = en haut, b = en bas, p = page séparée
+	\centering
+	\includegraphics[width=0.8\textwidth]{./images/trigonometrie.png} % Ajustez la largeur
+	\caption{Quelques propriétés des fonctions de base}
+	\label{fig:trigonometrie} % Pour référencer l’image
+\end{figure}
+
+\begin{figure}[h] % h = ici, t = en haut, b = en bas, p = page séparée
+	\centering
+	\includegraphics[width=0.5\textwidth]{./images/cercle-trigonometrique.jpg} % Ajustez la largeur
+	\caption{Cercle trigonométrique}
+	\label{fig:cercletrigo} % Pour référencer l’image
+\end{figure}
+\newpage
+
+
+\subsection{Fonctions}
+\subsubsection{Originales}
+\begin{itemize}
+	\item \( \boxed{\sin(x) = x - \frac{x^3}{3!} + \frac{x^5}{5!} - \frac{x^7}{7!} + \cdots} \)
+	\item \( \boxed{\cos(x) = 1 - \frac{x^2}{2!} + \frac{x^4}{4!} - \frac{x^6}{6!} + \cdots} \)
+	\item \( \boxed{\tan(x) = \frac{\sin(x)}{\cos(x)} = x + \frac{x^3}{3} + \frac{2x^5}{15} + \cdots} \quad \text{sur} \quad x \neq \frac{\pi}{2} + k\pi \quad \text{avec} \quad k \in \mathbb{Z} \)
+\end{itemize}
+
+\subsubsection{Réciproques}
+\begin{itemize}
+	\item \( \boxed{\arcsin(x) \quad \text{sur} \quad x \in [-1,1]} \)
+	\item \( \boxed{\arccos(x) \quad \text{sur} \quad x \in [-1,1]} \)
+	\item \( \boxed{\arctan(x) \quad \text{sur} \quad x \in \mathbb{R}} \)
+\end{itemize}
+
+\subsubsection{Hyperboliques}
+\begin{itemize}
+	\item \( \boxed{\sinh(x) = \frac{e^{x} - e^{-x}}{2}} \)
+	\item \( \boxed{\cosh(x) = \frac{e^{x} + e^{-x}}{2}} \)
+	\item \( \boxed{\tanh(x) = \frac{\sinh(x)}{\cosh(x)}} \)
+\end{itemize}
+
+\subsubsection{Hyperboliques réciproques}
+\begin{itemize}
+	\item \( \boxed{arsinh(x) = \ln\left(x + \sqrt{x^2 + 1}\right)} \)
+	\item \( \boxed{arcosh(x) = \ln\left(x + \sqrt{x^2 - 1}\right)} \quad sur \quad x \geq 1 \)
+	\item \( \boxed{artanh(x) = \frac{1}{2} \ln\left(\frac{1 + x}{1 - x}\right)} \quad sur \quad |x| < 1 \)
+\end{itemize}
+
+\subsubsection{Complémentaires (secondaires)}
+\begin{itemize}
+	\item \textbf{Cotangente :} \( \boxed{\cot(x) = \frac{1}{\tan(x)} = \frac{\cos(x)}{\sin(x)}} \quad sur \quad x \neq k\pi \)
+	\item \textbf{Sécante :} \( \boxed{\sec(x) = \frac{1}{\cos(x)}} \quad sur \quad x \neq \frac{\pi}{2} + k\pi \)
+	\item \textbf{Cosécante :} \( \boxed{\csc(x) = \frac{1}{\sin(x)}} \quad sur \quad x \neq k\pi \)
+\end{itemize}
+
+\subsubsection{Complémentaires hyperboliques}
+\begin{itemize}
+	\item \( \boxed{\coth(x) = \frac{1}{\tanh(x)} = \frac{\cosh(x)}{\sinh(x)} } \quad sur \quad x \neq 0 \)
+	\item \( \boxed{sech(x) = \frac{1}{\cosh(x)}} \)
+	\item \( \boxed{csch(x) = \frac{1}{\sinh(x)}} \quad sur \quad x \neq 0 \)
+\end{itemize}
+
+\subsection{Fondamentales}
+\subsubsection{Identités trigonométriques fondamentales}
+\begin{itemize}
+	\item \( \boxed{\sin^2 x + \cos^2 x = 1} \)
+	\item \( \boxed{\tan x \cdot \cot x = 1} \)
+	\item \( \boxed{\tan x = \frac{\sin x}{\cos x}} \)
+	\item \( \boxed{\cot x = \frac{\cos x}{\sin x}} \)
+	\item \( \boxed{1 + \tan^2 x = \frac{1}{\cos^2 x}} \)
+	\item \( \boxed{1 + \cot^2 x = \frac{1}{\sin^2 x}} \)
+	\item \( \boxed{\sec x = \frac{1}{\cos x}} \)
+	\item \( \boxed{\csc x = \frac{1}{\sin x}} \)
+\end{itemize}
+
+\subsubsection{Formules de somme et différence}
+\begin{itemize}
+	\item \( \boxed{\sin(a \pm b) = \sin a \cos b \pm \cos a \sin b} \)
+	\item \( \boxed{\cos(a \pm b) = \cos a \cos b \mp \sin a \sin b} \)
+	\item \( \boxed{\tan(a \pm b) = \frac{\tan a \pm \tan b}{1 \pm \tan a \tan b}} \)
+\end{itemize}
+
+\subsubsection{Angles associés}
+\begin{itemize}
+	\item \( \boxed{\sin(\pi + a) = -\sin a} \)
+	\item \( \boxed{\cos(\pi + a) = -\cos a} \)
+	\item \( \boxed{\tan(\pi + a) = \tan a} \quad \text{pour tout } a \in \mathbb{R}, \, a \neq \frac{\pi}{2} + k\pi, \, k \in \mathbb{Z} \)
+\end{itemize}
+\begin{itemize}
+	\item \( \boxed{\sin\left(\frac{\pi}{2} - a\right) = \cos a} \)
+	\item \( \boxed{\cos\left(\frac{\pi}{2} - a\right) = \sin a} \)
+	\item \( \boxed{\tan\left(\frac{\pi}{2} - a\right) = \cot a} \quad \text{pour tout } a \in \mathbb{R}, \, a \neq k\pi, \, k \in \mathbb{Z} \)
+\end{itemize}
+
+\begin{itemize}
+	\item \( \boxed{\sin\left(\frac{3\pi}{2} - a\right) = -\cos a} \)
+	\item \( \boxed{\cos\left(\frac{3\pi}{2} - a\right) = -\sin a} \)
+	\item \( \boxed{\tan\left(\frac{3\pi}{2} - a\right) = -\cot a} \quad \text{pour tout } a \in \mathbb{R}, \, a \neq k\pi, \, k \in \mathbb{Z} \)
+\end{itemize}
+
+\subsubsection{Arguments doubles}
+\begin{itemize}
+	\item \( \boxed{\sin(2a) = 2 \sin a \cos a} \)
+	\item \( \boxed{\cos(2a) = \cos^2 a - \sin^2 a} \)
+	\item \( \boxed{\tan(2a) = \frac{2 \tan a}{1 - \tan^2 a}} \quad \text{pour tout } a \in \mathbb{R}, \, a \neq \frac{\pi}{2} + k\pi, \, k \in \mathbb{Z} \)
+\end{itemize}
+
+\subsubsection{Arguments triples}
+\begin{itemize}
+	\item \( \boxed{\sin(3a) = 3 \sin a - 4 \sin^3 a} \)
+	\item \( \boxed{\cos(3a) = -3 \cos a + 4 \cos^3 a} \)
+	\item \( \boxed{\tan(3a) = \frac{3 \tan a - \tan^3 a}{1 - 3 \tan^2 a}} \quad \text{pour tout } a \in \mathbb{R}, \, a \neq \frac{\pi}{2} + k\pi, \, k \in \mathbb{Z} \)
+\end{itemize}
+
+\subsubsection{Formules de Carnot}
+\begin{itemize}
+	\item \( \boxed{1 + \cos(2a) = 2 \cos^2 a} \)
+	\item \( \boxed{1 - \cos(2a) = 2 \sin^2 a} \)
+\end{itemize}
+
+\subsubsection{Formules de Simpson}
+\begin{itemize}
+	\item \( \boxed{\cos a \cdot \cos b = \frac{1}{2} \left[ \cos(a-b) + \cos(a+b) \right]} \)
+	\item \( \boxed{\sin a \cdot \sin b = \frac{1}{2} \left[ \cos(a-b) - \cos(a+b) \right]} \)
+	\item \( \boxed{\sin a \cdot \cos b = \frac{1}{2} \left[ \sin(a-b) + \sin(a+b) \right]} \)
+\end{itemize}
+
+\subsubsection{Développements tangentiels}
+\begin{itemize}
+	\item \( \boxed{\tan(a) + \ tan(b) = \frac{\sin(a+b)}{\cos(a) \times \cos(b)}} \)
+	\item \( \boxed{\tan(a) = \frac{\sin(2a)}{2\cos^{2}(a)}} \)
+\end{itemize}
+
+\subsubsection{Divers}
+\begin{itemize}
+	\item \( \boxed{|\cos(x)\sin(x)| \le \dfrac{\cos^{2}(x)+\sin^{2}(x)}{2}} \)
+\end{itemize}
+
+\newpage
+\section{Les dérivés}
+\subsection{Rappel du principe des dérivés}
+La dérivée d’une fonction $f(x)$ représente le taux de variation de cette fonction. Elle peut être notée $f’(x)$ ou encore $\frac{df}{dx}$. Le calcul et l’étude de la dérivée sont des notions importantes dans l’étude des fonctions.
+
+\begin{figure}[h] % h = ici, t = en haut, b = en bas, p = page séparée
+	\centering
+	\includegraphics[width=0.5\textwidth]{./images/tangente.png} % Ajustez la largeur
+	\caption{Représentation d'une tangente}
+	\label{fig:tangente} % Pour référencer l’image
+\end{figure}
+
+Le signe de la dérivée permet d’indiquer les variations de la fonction $f$. C’est ce qui représente la tangente à la fonction. Et la dérivée elle-même représente le coefficient directeur de la tangente à $f$ au point. \newline
+
+Une dérivé est représenter par le coefficient directeur de la tangente :
+\begin{figure}[h] % h = ici, t = en haut, b = en bas, p = page séparée
+	\centering
+	\includegraphics[width=0.5\textwidth]{./images/coef_directeur.png} % Ajustez la largeur
+	\caption{Représentation du coefficient directeur}
+	\label{fig:coef_directeur} % Pour référencer l’image
+\end{figure}
+
+Donc par déduction, c'est la limite de ce coefficient directeur vers le point $(x_{0}, f(x_{0}))$ \newline
+Nous avons donc :
+\[
+\boxed{ f'(x_{0}) = \lim\limits_{x \to x_{0}} \frac{f(x)-f(x_{0})}{x-x_{0}} }
+\]
+Une fonction peut ne pas avoir de dérivé en tout point de celle-ci.\newline
+
+
+\begin{figure}[H] % h = ici, t = en haut, b = en bas, p = page séparée
+	\centering
+	\includegraphics[width=0.5\textwidth]{./images/variations.png} % Ajustez la largeur
+	\caption{Déduire le signe de la fonction}
+	\label{fig:variations} % Pour référencer l’image
+\end{figure}
+
+Grâce à $f'(x)$ nous pouvons voir ici que les points où elle s'annule sont les changements de variation de la fonction $f(x)$.
+
+\newpage
+\subsection{Dérivés des fonctions usuelles}
+\large
+\begin{longtable}{|c|c|c|}
+	\caption{Tableau des dérivés usuelles} \label{tab:derives} \\
+	
+	\hline
+	Fonction $f$ & Dérivé $f'$ & Domaine de définition $D_f$ \\
+	\hline
+	\endfirsthead  % En-tête de la première page
+	
+	\hline
+	Fonction $f$ & Dérivé $f'$ & Domaine de définition $D_f$ \\
+	\hline
+	\endhead  % En-tête pour les pages suivantes
+	
+	\hline
+	\endfoot  % Pied de page pour chaque page
+	
+	\hline
+	\endlastfoot  % Pied de page pour la dernière page
+	
+	% Données du tableau
+	$f(x) = a$ & $f'(x) = 0$ & $\R$ \\
+	$f(x) = x$ & $f'(x) = 1$ & $\R$ \\
+	$f(x) = x^n$ & $f'(x) = nx^{n-1}$ & $\R, n \in \N^*$ \\
+	$f(x) = \frac{1}{x}$ & $f'(x) = -\frac{1}{x^2}$ & $\left]-\infty, 0\right[ \cup \left]0, +\infty\right[$ \\
+	$f(x) = \frac{1}{x^n}$ & $f'(x) = -\frac{n}{x^{n+1}}$ & $\left]-\infty, 0\right[ \cup \left]0, +\infty \right[$ \\
+	$f(x) = \sqrt{x}$ & $f'(x) = \frac{1}{2\sqrt{x}}$ & $\R_+$ \\
+	$f(x) = ln(x)$ & $f'(x) = \frac{1}{x}$ & $\R^*_+$ \\
+	$f(x) = e^x$ & $f'(x) = e^x$ & $\R$ \\
+	$f(x) = sin(x)$ & $f'(x) = cos(x)$ & $\R$ \\
+	$f(x) = cos(x)$ & $f'(x) = -sin(x)$ & $\R$ \\
+	$f(x) = tan(x)$ & $f'(x) = 1 + tan^2(x) = \frac{1}{cos^2(x)}$ & $\R \backslash \left\{\frac{\pi}{2}+k\pi, k \in \Z\right\} $ \\
+	
+	\hline
+	$f(x) = u$ & $f'(x) = u'$ & $$ \\
+	$f(x) = u^n$ & $f'(x) = nu'u^{n-1}$ & $$ \\
+	$f(x) = \frac{1}{u}$ & $f'(x) = -\frac{u'}{u^2}$ & $$ \\
+	$f(x) = \frac{1}{u^n}$ & $f'(x) = -\frac{nu'}{u^{n-1}}$ & $$ \\
+	$f(x) = \sqrt{u}$ & $f'(x) = \frac{u'}{2\sqrt{u}}$ & $$ \\
+	$f(x) = ln(u)$ & $f'(x) = \frac{u'}{u}$ & $$ \\
+	$f(x) = e^u$ & $f'(x) = u'e^u$ & $$ \\
+	$f(x) = sin(u)$ & $f'(x) = u'cos(u)$ & $$ \\
+	$f(x) = cos(u)$ & $f'(x) = -u'sin(u)$ & $$ \\
+	$f(x) = tan(u)$ & $f'(x) = u'(1 + tan^2(u))$ & $$ \\
+	$f(x) = u+v$ & $f'(x) = u'+v'$ & $$ \\
+	$f(x) = uv$ & $f'(x) = u'v + uv'$ & $$ \\
+	$f(x) = \frac{u}{v}$ & $f'(x) = \frac{u'v - uv'}{v^2}$ & $$ \\
+	$f(x) = au$ & $f'(x) = au'$ & $$ \\
+	$f(x) = u(ax+b)$ & $f'(x) = au'(ax+b)$ & $$ \\
+	
+	\hline
+	$f(x) = (f \circ u)(x)$ & $f'(x) = f'(u(x)) \times u'(x)$ & $$ \\
+\end{longtable}
+
+\newpage
+\section{Les primitives usuelles}
+
+\large
+\begin{longtable}{|c|c|c|}
+	\caption{Tableau des primitives usuelles} \label{tab:primitives} \\
+	
+	\hline
+	Fonction $f$ & Primitives $F$ & Domaine de définition $D_f$ \\
+	\hline
+	\endfirsthead  % En-tête de la première page
+	
+	\hline
+	Fonction $f$ & Primitives $F$ & Domaine de définition $D_f$ \\
+	\hline
+	\endhead  % En-tête pour les pages suivantes
+	
+	\hline
+	\endfoot  % Pied de page pour chaque page
+	
+	\hline
+	\endlastfoot  % Pied de page pour la dernière page
+	
+	% Données du tableau
+	$f(x) = k$ & $F(x) = kx+C$ & $\R$ \\
+	$f(x) = x$ & $F(x) = \frac{x^2}{2}$ & $\R$ \\
+	$f(x) = x^n$ & $F(x) = \frac{x^{n+1}}{n+1}+C$ & $n \in \Z \backslash \left \{-1;0 \right \}$ \\
+	$f(x) =a^x$ & $F(x) = \frac{a^{x}}{ln(a)}+C$ & $\R$ \\
+	$f(x) = \frac{1}{x}$ & $F(x) = ln(|x|)+C$ & $\R^{*}$ \\
+	$f(x) = \frac{1}{x^n}$ & $F(x) = -\frac{1}{(n-1)x^{n-1}}+C$ & $\left]-\infty, 0\right[ \cup \left]0, +\infty \right[$ \\
+	$f(x) = \frac{1}{\sqrt{x}}$ & $F(x) = 2\sqrt{x}+C$ & $\R_+$ \\
+	$f(x) = ln(x)$ & $F(x) = xln(x)-x+C$ & $\R^*_+$ \\
+	$f(x) = e^x$ & $F(x) = e^x+C$ & $\R^*_+$ \\
+	$f(x) = sin(x)$ & $F(x) = -cos(x)+C$ & $\R$ \\
+	$f(x) = cos(x)$ & $F(x) = sin(x)+C$ & $\R$ \\
+	$f(x) = tan(x)(x)$ & $F(x) = -ln(|cos(x)|)+C$ & $\R - \left\{ \frac{\pi}{2} + k\pi \right\}$ \\
+	$f(x) = 1+tan^2(x) = \frac{1}{cos^2(x)}$ & $F(x) = tan(x)+C$ & $ \left]-\frac{\pi}{2}+k\pi, \frac{\pi}{2}+k\pi \right[, k \in \Z$ \\
+	
+	\hline
+	$f(x) = u'u^n$ & $F(x) = \frac{u^{n+1}}{n+1}+C$ & $n \in \Z \backslash \left \{-1;0 \right \}$ \\  
+	$f(x) = \frac{u'}{\sqrt{u}}$ & $F(x) = 2\sqrt{u}+C$ & $\R$ \\  
+	$f(x) = \frac{u'}{u^2}$ & $F(x) = -\frac{1}{u}+C$ & $n \in \N, n \geq 2$ \\  
+	$f(x) = \frac{u'}{u^n}$ & $F(x) = -\frac{1}{(n-1)u^{n-1}}+C$ & $n \in \N, n \geq 2$ \\  
+	$f(x) = \frac{u'}{u}$ & $F(x) = ln(|u|)+C$ & $\R$ \\  
+	$f(x) = u'e^{u}$ & $F(x) = e^{u}+C$ & $\R$ \\  
+	$f(x) = u'cos(u)$ & $F(x) = sin(u)+C$ & $\R$ \\  
+	$f(x) = u'sin(u)$ & $F(x) = -cos(u)+C$ & $\R$ \\  
+	$f(x) = u'tan(u)$ & $F(x) = -ln | cos(u) | + C$ & $\R - \left\{ \frac{\pi}{2} + k\pi \right\}$ \\  
+	
+\end{longtable}
+
+\newpage
+\section{Intégrales}
+\subsection{Propriétés de l'intégrale}
+
+\[ \boxed{\int_{a}^{b} f(x)dx = -\int_{a}^{b}f(x)dx} \]
+\[ \boxed{\int_{a}^{b} f(x)dx + \int_{b}^{c} f(x)dx = \int_{a}^{c} f(x)dx \quad (\text{Chasles})} \]
+\[ \boxed{f(x) \geq 0 sur [a;b] \Rightarrow \int_{a}^{b} f(x)dx \geq 0 \quad (\text{Positivité})} \]
+\[ \boxed{f(x) \geq g(x) sur [a;b] \Rightarrow \int_{a}^{b} f(x)dx \geq \int_{a}^{b} g(x)dx \quad (\text{Positivité})} \]
+\[ \boxed{\int_{a}^{b} (\alpha f+\beta g) = \alpha \int_{a}^{b}f + \beta \int_{a}^{b} g \quad (\text{Linéarité})} \]
+
+
+\subsection{Intégration par parties}
+L'intégration par parties est une méthode inspirée de la dérivation d'un produit de fonctions.
+
+\subsection*{Formule générale}
+
+\[
+\boxed{\int u(x)\,v'(x)\,dx = u(x)\,v(x) - \int u'(x)\,v(x)\,dx}
+\]
+
+\subsection*{Justification (à partir de la dérivée d’un produit)}
+
+On sait que :
+\[
+\frac{d}{dx} \left( u(x)\,v(x) \right) = u'(x)\,v(x) + u(x)\,v'(x)
+\]
+
+En intégrant des deux côtés :
+\[
+\int \frac{d}{dx} \left( u(x)\,v(x) \right) dx = \int u'(x)\,v(x)\,dx + \int u(x)\,v'(x)\,dx
+\]
+
+Or, par la propriété fondamentale de l'intégration :
+\[
+u(x)\,v(x) = \int u'(x)\,v(x)\,dx + \int u(x)\,v'(x)\,dx
+\]
+
+En isolant l'intégrale cherchée :
+\[
+\int u(x)\,v'(x)\,dx = u(x)\,v(x) - \int u'(x)\,v(x)\,dx
+\]
+
+\subsection*{Choix des fonctions}
+
+On choisit :
+\begin{itemize}
+	\item \( u(x) \) : une fonction facile à dériver,
+	\item \( v'(x) \) : une fonction facile à intégrer.
+\end{itemize}
+
+\subsection*{Exemple}
+
+Calculons :
+\[
+\int x\,e^x\,dx
+\]
+
+On choisit :
+\[
+u(x) = x \quad \Rightarrow \quad u'(x) = 1
+\]
+\[
+v'(x) = e^x \quad \Rightarrow \quad v(x) = e^x
+\]
+
+Alors, d'après la formule d'intégration par parties :
+\[
+\int x\,e^x\,dx = x\,e^x - \int 1 \cdot e^x\,dx
+\]
+\[
+\int x\,e^x\,dx = x\,e^x - e^x + C
+\]
+
+
+\begin{figure}[h] % h = ici, t = en haut, b = en bas, p = page séparée
+	\centering
+	\includegraphics[width=1\textwidth]{./images/integrale.png} % Ajustez la largeur
+	\caption{Calculs d'intégrales sur une courbes}
+	\label{fig:integrale} % Pour référencer l’image
+\end{figure}
+
+
+\newpage
+\section{Le changement de variable}
+
+Le changement de variable est une méthode fondamentale utilisée en mathématiques pour simplifier une expression, résoudre une équation, ou effectuer un calcul (comme une dérivée, une intégrale, ou une équation différentielle).
+
+\subsection*{Principe général}
+
+On remplace une variable \( x \) par une nouvelle variable \( u \), définie par une fonction :
+\[
+u = \varphi(x)
+\]
+
+Cela permet de transformer un problème en fonction de \( x \) en un problème en fonction de \( u \), souvent plus simple à traiter.
+
+\subsection*{But}
+
+Le but est de :
+\begin{itemize}
+	\item simplifier une expression complexe,
+	\item adapter une fonction à une forme connue,
+	\item utiliser une symétrie ou une substitution astucieuse,
+	\item résoudre plus facilement une équation ou une intégrale.
+\end{itemize}
+
+\subsection*{Exemple : résolution d'équation}
+
+Résolvons l'équation suivante :
+\[
+x^4 + 2x^2 - 8 = 0
+\]
+
+On pose :
+\[
+u = x^2 \quad \Rightarrow \quad x^4 = u^2
+\]
+
+L'équation devient :
+\[
+u^2 + 2u - 8 = 0
+\]
+
+On résout :
+\[
+u = \frac{-2 \pm \sqrt{(2)^2 + 4 \cdot 8}}{2} = \frac{-2 \pm \sqrt{36}}{2} = \frac{-2 \pm 6}{2}
+\Rightarrow u = 2 \text{ ou } u = -4
+\]
+
+On revient à la variable \( x \) :
+\[
+x^2 = 2 \Rightarrow x = \pm \sqrt{2} \qquad \text{(car } x^2 = -4 \text{ n'a pas de solution réelle)}
+\]
+
+\subsection*{Remarque}
+
+Le changement de variable doit être :
+\begin{itemize}
+	\item \textbf{bijectif*} (ou du moins localement injectif*) pour être réversible*,
+	\item \textbf{différentiable*} si on travaille avec des fonctions continues, dérivables ou intégrables,
+	\item accompagné d'un retour à la variable initiale si nécessaire.
+\end{itemize}
+
+\newpage
+\section{Limites}
+
+\subsection{Opérations sur les limites}
+\subsubsection{Somme}
+\begin{tabular}{|l|c|c|c|c|c|c|}
+	\hline
+	$\displaystyle \lim_{x \to \alpha} f(x) = $ & $L$ & $L$ & $L$ & $+\infty$ & $-\infty$ & $+\infty$ \\
+	\hline
+	$\displaystyle \lim_{x \to \alpha} g(x) = $ & $L'$ & $+\infty$ & $-\infty$ & $+\infty$ & $-\infty$ & $-\infty$ \\
+	\hline
+	$\displaystyle \lim_{x \to \alpha} f(x)+g(x) = $ & $L+L'$ & $+\infty$ & $-\infty$ & $+\infty$ & $-\infty$ & $F.I.$ \\
+	\hline
+\end{tabular}
+
+\subsubsection{Produit}
+\begin{tabular}{|l|c|c|c|c|}
+	\hline
+	$\displaystyle \lim_{x \to \alpha} f(x) = $ & $L$ & $L$ & $\infty$ & $0$ \\
+	\hline
+	$\displaystyle \lim_{x \to \alpha} g(x) = $ & $L'$ & $\infty$ & $\infty$ & $\infty$ \\
+	\hline
+	$\displaystyle \lim_{x \to \alpha} f(x) \times g(x) = $ & $L \times L'$ & $\infty$ & $\infty$ & $F.I.$ \\
+	\hline
+\end{tabular}
+
+$\infty$ désigne $+\infty$ ou $-\infty$.
+
+\subsubsection{Quotient}
+\begin{tabular}{|l|c|c|c|c|c|c|}
+	\hline
+	$\displaystyle \lim_{x \to \alpha} f(x) = $ & $L$ & $L \ne 0$ & $L$ & $\infty$ & $\infty$ & $0$ \\
+	\hline
+	$\displaystyle \lim_{x \to \alpha} g(x) = $ & $L' \ne 0$ & $0$ & $\infty$ & $L$ & $\infty$ & $0$ \\
+	\hline
+	$\displaystyle \lim_{x \to \alpha} \frac{f(x)}{g(x)} = $ & $\frac{L}{L'}$ & $\infty$ & $0$ & $\infty$ & $F.I.$ & $F.I.$ \\
+	\hline
+\end{tabular}
+	
+\subsection{Limites usuelles}
+\begin{itemize}
+	\item \( \displaystyle \lim_{x \to +\infty} x^2 = +\infty \quad \lim_{x \to -\infty} x^2 = +\infty \)
+	\item \( \displaystyle \lim_{x \to +\infty} x^3 = +\infty \quad \lim_{x \to -\infty} x^3 = -\infty \)
+	\item \( \displaystyle \lim_{x \to +\infty} \sqrt{x} = +\infty \)
+\end{itemize}
+
+
+\subsection{Logarithmes et exponentielles}
+
+\begin{itemize}
+	\item \( \displaystyle \lim_{x \to 0^+} \ln x = -\infty \quad \lim_{x \to +\infty} \ln x = +\infty \)
+	\item \( \displaystyle \lim_{x \to -\infty} e^x = 0 \quad \lim_{x \to +\infty} e^x = +\infty\)
+\end{itemize}
+
+\subsection{Puissances et racines}
+
+\begin{itemize}
+	\item \( \displaystyle \lim_{x \to 0^+} \frac{1}{x} = +\infty \quad \lim_{x \to 0^-} \frac{1}{x} = -\infty \)
+	\item \( \displaystyle \lim_{x \to \infty} \frac{1}{x^n} = 0 \quad \text{(pour } n > 0 \text{)} \)
+	\item \( \displaystyle \lim_{x \to \infty} \sqrt[x]{x} = 1 \)
+\end{itemize}
+
+\subsection{Comparaisons importantes}
+
+\begin{itemize}
+	\item \( x \ll \ln x \ll x^a \ll a^x \ll x! \ll x^x \quad \text{avec } x \to +\infty \text{ et } a > 1 \)
+\end{itemize}
+
+\subsection{Limites du type}
+Faire la règle des signes
+\[
+\boxed{
+	\begin{array}{ccc}
+		\displaystyle \frac{k \ne 0}{\pm\infty} = 0^\pm &
+		\quad \displaystyle \frac{k \ne 0}{0^\pm} = \pm\infty &
+		\quad \displaystyle \pm \infty \times \pm \infty = \pm \infty
+	\end{array}
+}
+\]
+
+\subsection{Forme indéterminée (FI)}
+
+\[
+\boxed{
+	\begin{array}{@{\hskip 3pt} c @{\hskip 6pt} c @{\hskip 6pt} c @{\hskip 6pt} c @{\hskip 6pt} c @{\hskip 6pt} c @{\hskip 6pt} c @{\hskip 3pt}}
+		\displaystyle \frac{\infty}{\infty}  \qquad \qquad &
+		\displaystyle \frac{0}{0}  \qquad \qquad &
+		\displaystyle 0 \times \infty \qquad \qquad &
+		\displaystyle \infty - \infty \qquad \qquad &
+		\displaystyle (+\infty) + (-\infty) \qquad \qquad &
+		\displaystyle 1^\infty \qquad \qquad &
+		\displaystyle \infty^0 \qquad 0^0
+	\end{array}
+}
+\]
+
+
+\textit{En présence d’une FI, on peut développer, factoriser, utiliser les "croissances comparées".}
+
+\subsection{Croissances comparées}
+
+\begin{itemize}
+	\item \( \displaystyle \lim_{x \to 0^+} x^n \ln x = 0 \)
+	\item \( \displaystyle \lim_{x \to +\infty} \frac{\ln x}{x^n} = 0 \)
+	\item \( \displaystyle \lim_{x \to -\infty} x^n e^x = 0 \)
+	\item \( \displaystyle \lim_{x \to +\infty} \frac{e^x}{x^n} = +\infty \)
+\end{itemize}
+
+\subsection{Règle de l'Hôpital}
+\( \displaystyle \lim_{x \to a} \frac{f(x)}{g(x)} = \frac{f'(a)}{g'(a)} \)
+\newline
+$f(a) = 0 \quad g(a) = 0$
+\newline
+$f$, $g$ dérivables
+\newline
+$g'(a) \neq 0$
+
+\newpage
+\section{Polynômes}
+\subsection{Polynômes du 1er et 2ème degré}
+\begin{figure}[h] % h = ici, t = en haut, b = en bas, p = page séparée
+	\centering\texttt{}
+	\includegraphics[width=1\textwidth]{./images/polynomes.png} % Ajustez la largeur
+	\label{fig:polynome} % Pour référencer l’image
+\end{figure}
+\subsubsection{Factorisation}
+$\Delta > 0 \;\longrightarrow\; P(x) = a(x - x_{1})(x - x_{2})$
+\newline
+$\Delta = 0 \;\longrightarrow\; P(x) = a(x - x_{1})^{2}$
+\newline
+$\Delta < 0 \;\longrightarrow\;$ Pas de factorisation
+\subsubsection{Forme canonique}
+$ax^{2}+bx+c = a(x-\alpha)+\beta$
+\newline
+$\alpha = -\dfrac{b}{2a}, \; \beta=f(\alpha)=\dfrac{-\Delta}{4a}$
+\subsubsection{Divers}
+Pour $\Delta > 0$ on a $\boldsymbol{S = \dfrac{-b}{a} \quad \text{et} \quad P = \dfrac{c}{a}}$ avec $S$ la somme des deux racines et $P$ le produit des deux racines.
+
+
+\subsection{Polynômes du 3ème degré}
+\begin{itemize}
+	\item \(\boxed{a^{3}-b^{3} = (a-b)(a^{2}+ab+b^{2})} \)
+\end{itemize}
+
+\newpage
+\section{Algèbre booléennes}
+\subsection{Opérateur booléens et tables de vérité}
+\begin{itemize}
+	\item L’opérateur de négation ``\(\lnot\)'', correspondant au ``non'' du français.
+	\item L’opérateur de conjonction ``\(\land\)'', correspondant au ``et'' du français.
+	\item L’opérateur de disjonction ``\(\lor\)'', correspondant au ``ou'' du français.
+	\item L’opérateur d’implication ``\(\Rightarrow\)'', correspondant au ``si ... alors ...''.
+	\item L’opérateur d'équivalence ``\(\Leftrightarrow\)'', correspondant au ``... si et seulement si ...''.
+	\item L’opérateur de disjonction exclusive ``\(\oplus\)'', correspondant à ``ou exclusif'' (soit l’un, soit l’autre, mais pas les deux).
+	\item L’opérateur de non-implication ``\(\nRightarrow\)'', qui signifie que l’implication ne tient pas.
+	\item L’opérateur de non-équivalence ``\(\not\Leftrightarrow\)'', pour ``n'est pas équivalent à''.
+\end{itemize}
+
+\begin{center}
+	\begin{tabular}{|c|c|c|c|c|c|c|c|c|}
+		\hline
+		$p$ & $q$ & $\lnot p$ & $p \land q$ & $p \lor q$ & $p \Rightarrow q$ & $p \Leftarrow q$ & $p \Leftrightarrow q$ & $p \oplus q$ \\
+		\hline
+		v & v & f & v & v & v & v & v & f \\
+		v & f & f & f & v & \textcolor{red}{f} & v & f & v \\
+		f & v & v & f & v & v & \textcolor{red}{f} & f & v \\
+		f & f & v & f & f & v & v & v & f \\
+		\hline
+	\end{tabular}
+\end{center} 
+
+\begin{table}[h!]
+	\centering
+	\caption{Priorité des opérateurs booléens.}
+	\begin{tabular}{@{}c@{\quad}c@{\qquad}l@{}}
+		\textbf{Symbole(s)} & \textbf{Nom(s)} &  \\
+		$\neg$              & Négation        & \textit{(priorité élevée) }\\
+		$\land \quad \lor$  & Conjonction, Disjonction &                   \\
+		$\Rightarrow$       & Implication     &                              \\
+		$\Leftrightarrow$   & Si et seulement si & \textit{(priorité faible)} \\
+	\end{tabular}
+\end{table}
+
+\subsection{Définitions et expressions négatives}
+\subsubsection{Définitions}
+\( p \Rightarrow q \iff \lnot p \lor q \)
+\newline
+\newline
+\( p \Leftarrow q \iff q \Rightarrow p \)
+\newline
+\newline
+\(p \Leftrightarrow q \iff (p \Rightarrow q) \land (q \Rightarrow p) \)
+\newline
+\newline
+\( (p \Leftrightarrow q) \land (q \Leftrightarrow r) \Rightarrow (p \Leftrightarrow r) \) \textit{(Transitivité)}
+\newline
+\newline
+\( p \Rightarrow q \iff \neg q \Rightarrow \neg p \) \textit{(Contraposition)}
+\newline
+\newline
+\( p \oplus q \iff ( p \land \lnot q) \lor (\lnot p \land q) \)
+\newline
+\newline
+\( p \oplus q \iff \lnot ( \lnot p \lor q) \lor \lnot(p \lor \lnot q) \)
+\newline
+\newline
+\( (p \iff q) \iff ((p \land q) \lor (\lnot p \land \lnot q)) \)
+\newline
+\newline
+\( (\lnot p \iff q) \iff \lnot(p \iff q) \)
+\newline
+\newline
+\( (\lnot p \iff \lnot q) \iff (p \iff q) \)
+\newline
+\newline
+\( (\lnot p \iff q) \iff (p \iff \lnot q) \)
+
+\subsubsection{Négations}
+\( \lnot (p \Rightarrow q) \iff p \land \lnot q \)
+\newline
+\newline
+\( \lnot (p \Leftarrow q) \iff \lnot p \land q \)
+\newline
+\newline
+\( \lnot (p \Leftrightarrow q) \iff (p \land \lnot q) \lor (\lnot p \land q) \)
+\newline
+\newline
+\( \lnot (p \land q) \iff \lnot p \lor \lnot q \) (De Morgan I)
+\newline
+\newline
+\( \lnot (p \lor q) \iff \lnot p \land \lnot q \) (De Morgan II)
+
+\vspace{1em}
+\subsection{Propriétés de la négation}
+
+Soit \( p \) une expression booléenne, alors :
+
+\begin{itemize}[label=, leftmargin=1cm]
+	\item[a:] \( \neg(\neg p) \iff p \hfill \) \textit{(Double négation)}
+	\item[b:] \( p \lor \neg p \iff \text{vrai} \hfill \) \textit{(Tiers exclu)}
+	\item[c:] \( p \land \neg p \iff \text{faux} \hfill \) \textit{(Contradiction)}
+\end{itemize}
+
+\vspace{1em}
+
+\subsection{Propriétés de la conjonction}
+
+Soit \( p, q \) et \( r \) des expressions booléennes, alors :
+
+\begin{itemize}[label=, leftmargin=1cm]
+	\item[a:] \( p \land \text{vrai} \iff p \hfill \) \textit{(Élément neutre)}
+	\item[b:] \( p \land \text{faux} \iff \text{faux} \hfill \) \textit{(Élément absorbant)}
+	\item[c:] \( p \land p \iff p \hfill \) \textit{(Idempotence)}
+	\item[d:] \( p \land q \iff q \land p \hfill \) \textit{(Commutativité)}
+	\item[e:] \( (p \land q) \land r \iff p \land (q \land r) \hfill \) \textit{(Associativité)}
+	\item[f:] \( (p \lor q) \land r \iff (p \land r) \lor (q \land r) \hfill \) \textit{(Distributivité)}
+	\item[g:] \( (p \land q) \Rightarrow p \hfill \) \textit{(Affaiblissement de la conjonction)}
+\end{itemize}
+
+\vspace{1em}
+\subsection{Propriétés de la disjonction}
+
+Soit \( p, q \) et \( r \) des expressions booléennes, alors :
+
+\begin{itemize}[label=, leftmargin=1cm]
+	\item[a:] \( p \lor \text{faux} \iff p \hfill \) \textit{(Élément neutre)}
+	\item[b:] \( p \lor \text{vrai} \iff \text{vrai} \hfill \) \textit{(Élément absorbant)}
+	\item[c:] \( p \lor p \iff p \hfill \) \textit{(Idempotence)}
+	\item[d:] \( p \lor q \iff q \lor p \hfill \) \textit{(Commutativité)}
+	\item[e:] \( (p \lor q) \lor r \iff p \lor (q \lor r) \hfill \) \textit{(Associativité)}
+	\item[f:] \( (p \land q) \lor r \iff (p \lor r) \land (q \lor r) \hfill \) \textit{(Distributivité)}
+	\item[g:] \( p \Rightarrow (p \lor q) \hfill \) \textit{(Renforcement de la disjonction)}
+\end{itemize}
+
+\subsection{Le problème de satisfiabilité d’une équation booléenne}
+Une \textbf{instance du problème SAT} consiste en une équation booléenne contenant des variables libres. Une telle instance est dite \textbf{satisfiable} lorsqu’il existe une assignation de variables telle que l’équation est évaluée à vrai.
+\newline \newline
+L’équation définissant une instance du problème SAT est généralement exprimée sous une forme standard que l’on désigne par \textbf{forme normale conjonctive}. On parle alors d’un problème \textbf{SAT-CNF} (l’abréviation CNF vient de l’anglais “conjunctive normal form”). Voici un exemple d’instance du problème SAT-CNF :
+
+\[
+\phi_c :\quad (x_1 \lor x_2) \land (\neg x_1 \lor x_3) \land (\neg x_2 \lor \neg x_3) \land (x_1 \lor x_2 \lor x_3).
+\]
+
+
+En logique mathématique, le terme littéral désigne une variable booléenne ou la négation d’une variable boolénne (dans l’expression $\phi_c$, “$x1$” et “$\lnot x1$” sont des littéraux) et le terme clause désigne une disjonction de littéraux (l’expression $\phi_c$ comporte quatre clauses, dont la première est “x1 $\lor$ x2”). Considérant ces définitions, une forme normale conjonctive est une conjonction de clauses. À moins de spécifications contraires, une clause peut contenir un nombre quelconque de littéraux.
+\newline \newline
+Une instance d’un problème SAT-CNF comprend exclusivement les opérateurs de base :
+la disjonction “$\lor$”, la conjonction “$\land$” et la négation “$\lnot$”.
+
+\newpage
+\section{Ensembles}
+\subsection{Quelques définitions}
+
+\subsubsection{Propriétés du complément}
+
+Soit $S$ un ensemble, alors les égalités suivantes sont vraies :
+
+\begin{flalign*}
+	\hspace{0pt} & \text{a :} \quad (S^c)^c = S 
+	&& \text{(Complémentarité)} \\
+	& \text{b :} \quad S \cup S^c = U 
+	&& \text{(Tiers exclu)} \\
+	& \text{c :} \quad S \cap S^c = \emptyset 
+	&& \text{(Contradiction)} \\
+	& \text{d :} \quad (S \cap T)^c = S^c \cup T^c
+	&& \text{(Première loi de De Morgan)} \\
+	& \text{e :} \quad (S \cup T)^c = S^c \cap T^c
+	&& \text{(Deuxième loi de De Morgan)}
+\end{flalign*}
+
+\vspace{1em}
+
+\subsubsection{Propriétés de l’intersection}
+
+Soit $S$, $T$ et $U$ des ensembles, alors les égalités suivantes sont vraies :
+
+\begin{flalign*}
+	\hspace{0pt} & \text{a :} \quad S \cap U = S 
+	&& \text{(Élément neutre)} \\
+	& \text{b :} \quad S \cap \emptyset = \emptyset 
+	&& \text{(Élément absorbant)} \\
+	& \text{c :} \quad S \cap S = S 
+	&& \text{(Idempotence)} \\
+	& \text{d :} \quad S \cap T = T \cap S 
+	&& \text{(Commutativité)} \\
+	& \text{e :} \quad (S \cap T) \cap U = S \cap (T \cap U) 
+	&& \text{(Associativité)} \\
+	& \text{f :} \quad (S \cup T) \cap U = (S \cap U) \cup (T \cap U) 
+	&& \text{(Distributivité)}
+\end{flalign*}
+
+\vspace{1em}
+
+\subsubsection{Propriétés de l’union}
+
+Soit $S$, $T$ et $U$ des ensembles, alors les égalités suivantes sont vraies :
+
+\begin{flalign*}
+	\hspace{0pt} & \text{a :} \quad S \cup \emptyset = S 
+	&& \text{(Élément neutre)} \\
+	& \text{b :} \quad S \cup U = U 
+	&& \text{(Élément absorbant)} \\
+	& \text{c :} \quad S \cup S = S 
+	&& \text{(Idempotence)} \\
+	& \text{d :} \quad S \cup T = T \cup S 
+	&& \text{(Commutativité)} \\
+	& \text{e :} \quad (S \cup T) \cup U = S \cup (T \cup U) 
+	&& \text{(Associativité)} \\
+	& \text{f :} \quad (S \cap T) \cup U = (S \cap T) \cup (S \cap U) 
+	&& \text{(Distributivité)}
+\end{flalign*}
+
+\vspace{5em}
+
+\subsubsection{Propriétés de la différence}
+
+Soit $S$, $T$ et $U$ des ensembles, alors les égalités suivantes sont vraies :
+
+\begin{flalign*}
+	\hspace{0pt} & \text{a :} \quad S \setminus \emptyset = S 
+	&& \text{(Élément neutre)} \\
+	& \text{b :} \quad S \setminus T = S \cap T^c 
+	&& \text{(Réécriture de la différence)} \\
+	& \text{c :} \quad S \cup (T \setminus S) = S \cup T 
+	&& \text{(Union d’une différence)} \\
+	& \text{d :} \quad S \cap (T \setminus S) = \emptyset 
+	&& \text{(Intersection d’une différence)} \\
+	& \text{e :} \quad S \setminus (T \cup U) = (S \setminus T) \cap (S \setminus U) 
+	&& \text{(Différence d’une union)} \\
+	& \text{f :} \quad S \setminus (T \cap U) = (S \setminus T) \cup (S \setminus U) 
+	&& \text{(Différence d’une intersection)}
+\end{flalign*}
+
+\vspace{1em}
+
+\subsubsection{Définitions des opérations ensemblistes et logiques}
+
+Soit $S$ et $T$ des ensembles, alors :
+
+\begin{flalign*}
+	\hspace{0pt} & \text{a :} \quad S^c = \{ e \mid e \notin S \} 
+	&& \text{(Complément)} \\
+	& \text{b :} \quad S \cap T = \{ e \mid e \in S \land e \in T \} 
+	&& \text{(Intersection)} \\
+	& \text{c :} \quad S \cup T = \{ e \mid e \in S \lor e \in T \} 
+	&& \text{(Union)} \\
+	& \text{d :} \quad S \setminus T = \{ e \mid e \in S \land e \notin T \} 
+	&& \text{(Différence)} \\
+	& \text{e :} \quad S = T \overset{\text{def}}{=} (\forall e | e \in S \iff e \in T) \\
+	& \text{f :} \quad S \neq T \overset{\text{def}}{=} \lnot (S = T) \\
+	& \text{g :} \quad (\forall x \in T | P(x)) \overset{\text{def}}{=} (\forall x | x \in T \Rightarrow P(x)) 
+	&& \text{(Quantificateur universel)} \\
+	& \text{h :} \quad (\exists x \in T | P(x)) \overset{\text{def}}{=} (\exists x | x \in T \land P(x)) 
+	&& \text{(Quantificateur existentiel)} \\
+	& \text{i :} \quad \lnot(\forall x \in T | P(x)) \iff (\exists x \in T | \lnot P(x)) 
+	&& \text{(Première loi de De Morgan)} \\
+	& \text{j :} \quad \lnot(\exists x \in T | P(x)) \iff (\forall x \in T | \lnot P(x)) 
+	&& \text{(Deuxième loi de De Morgan)}
+\end{flalign*}
+
+\vspace{1em}
+
+\subsubsection{Définitions des relations d’inclusion}
+
+$\text{a :} \quad T \subseteq S \overset{\text{def}}{=} (\forall e | e \in T \Rightarrow e \in S) \text{(Inclusion)}$
+\medskip \newline
+$\text{b :} \quad T \subset S \overset{\text{def}}{=} (T \subseteq S) \land (\exists e | e \in S \land e \notin T) \hfill \text{(Inclusion stricte)}$
+\medskip \newline
+$\text{c :} \quad T \supseteq S \overset{\text{def}}{=} S \subseteq T$
+\medskip \newline
+$\text{d :} \quad T \supset S \overset{\text{def}}{=} S \subset T$
+\medskip \newline
+$\text{e :} \quad T \nsubseteq S \overset{\text{def}}{=} \lnot (T \subseteq S)$
+\medskip \newline
+$\text{f :} \quad T \nsupseteq S \overset{\text{def}}{=} \lnot (T \supseteq S)$
+\medskip \newline
+$\text{g :} \quad T \not\subset S \overset{\text{def}}{=} \lnot (T \subset S)$
+\medskip \newline
+$\text{h :} \quad T \not\supset S \overset{\text{def}}{=} \lnot (T \supset S)$
+\medskip \newline
+$\text{i :} \quad \emptyset \subseteq S \hfill \text{(Omniprésence de l’ensemble vide)}$
+\medskip \newline
+$\text{j :} \quad S \subseteq S \hfill \text{(Réflexivité)}$
+\medskip \newline
+$\text{k :} \quad \lnot(S \subset S) \hfill \text{(Irréflexivité)}$
+\medskip \newline
+$\text{l :} \quad S = T \Leftrightarrow S \subseteq T \land T \subseteq S \hfill \text{(Antisymétrie)}$
+\medskip \newline
+$\text{m :} \quad S \subseteq T \Leftrightarrow S \subset T \lor S = T \hfill \text{(Réécriture de l’inclusion)}$
+\medskip \newline
+$\text{n :} \quad S \subset T \Leftrightarrow S \subseteq T \land T \ne S \hfill \text{(Réécriture de l’inclusion stricte)}$
+\medskip \newline
+$\text{o :} \quad S \subset T \Rightarrow S \subseteq T$
+\medskip \newline
+$\text{p :} \quad S \subset T \Rightarrow T \not\subseteq S$
+\medskip \newline
+$\text{q :} \quad S \subset T \Rightarrow T \not\subset S$
+\medskip \newline
+$\text{r :} \quad S \subset T \land U \not\subseteq T \Rightarrow U \not\subseteq S$
+\medskip \newline
+$\text{s :} \quad S \subseteq T \land T \subseteq U \Rightarrow S \subseteq U \hfill \text{(Transitivité (1))}$
+\medskip \newline
+$\text{t :} \quad S \subseteq T \land T \subset U \Rightarrow S \subset U \hfill \text{(Transitivité (2))}$
+\medskip \newline
+$\text{u :} \quad S \subset T \land T \subseteq U \Rightarrow S \subset U \hfill \text{(Transitivité (3))}$
+\medskip \newline
+$\text{v :} \quad S \subset T \land T \subset U \Rightarrow S \subset U \hfill \text{(Transitivité (4))}$
+
+\subsubsection{Appartenance d’un élément à un ensemble obtenu par opérations ensemblistes}
+
+Soit $S$ et $T$ des ensembles et soit $e$ un élément, alors :
+\medskip \newline
+$\text{a :} \quad e \in S^c \Leftrightarrow \lnot (e \in S) \hfill \text{(Complément)}$
+\medskip \newline$\text{b :} \quad e \in S \cap T \Leftrightarrow e \in S \land e \in T \hfill \text{(Intersection)}$ 
+\medskip \newline$\text{c :} \quad e \in S \cup T \Leftrightarrow e \in S \lor e \in T \hfill \text{(Union)}$
+\medskip \newline$\text{d :} \quad e \in S \setminus T \Leftrightarrow e \in S \land \lnot (e \in T) \hfill \text{(Différence)}$
+
+
+
+\subsection{Les quantificateurs}
+\subsection{Les quantificateurs et l'appartenance}
+
+En logique et en théorie des ensembles, plusieurs symboles sont utilisés pour exprimer des relations entre des éléments et des ensembles.
+
+\bigskip
+
+\textbf{Appartenance à un ensemble} \\
+L’opérateur d’appartenance “$\in$” permet d’indiquer si un élément appartient à un ensemble. Par exemple, l’expression :
+\[
+e \in S
+\]
+se lit “$e$ appartient à l’ensemble $S$”. Il s’agit d’une \textit{expression booléenne}, c’est-à-dire qu’elle est soit vraie, soit fausse selon les cas.
+
+Pour dire qu’un élément n’appartient pas à un ensemble, on utilise la notation :
+\[
+e \notin S
+\]
+
+\bigskip
+
+\textbf{L’ensemble vide} \\
+Le symbole “$\emptyset$” désigne l’\textbf{ensemble vide}, c’est-à-dire l’ensemble qui ne contient aucun élément :
+\[
+\emptyset = \{\,\}
+\]
+
+\bigskip
+
+\textbf{Les quantificateurs logiques} \\
+Les quantificateurs sont utilisés pour faire des affirmations sur tous les éléments d’un ensemble, ou sur l’existence d’un ou plusieurs éléments. Il en existe principalement deux :
+
+\begin{itemize}
+	\item Le quantificateur universel “$\forall$” signifie “pour tout” ou “quel que soit”. \\
+	Par exemple : \quad $\forall x \in \mathbb{N},\ x \geq 0$ \quad signifie “tout entier naturel est supérieur ou égal à zéro”.
+	
+	\item Le quantificateur existentiel “$\exists$” signifie “il existe”. \\
+	Par exemple : \quad $\exists x \in \mathbb{Z},\ x < 0$ \quad signifie “il existe un entier relatif strictement négatif”.
+\end{itemize}
+
+\subsection{Définition par extension versus définition par compréhension}
+
+Jusqu'à maintenant, nous avons présenté les ensembles par leur \textbf{définition par extension}, c'est-à-dire en énumérant les éléments de l'ensemble (par exemple, ``$A := \{1, 2, 3, 4, 5\}$''). \\
+Nous introduisons maintenant la \textbf{définition par compréhension} qui consiste plutôt à présenter les propriétés que respectent les éléments d’un ensemble.
+
+\bigskip
+
+Pour définir un ensemble par compréhension, nous utilisons la notation 
+\[
+S := \{ f(x) \mid R(x) \}
+\]
+qu’on lit ``$S$ est l’ensemble des $f(x)$ tels que $R(x)$'', où :
+\begin{itemize}
+	\item $f(x)$ est une fonction qui décrit les éléments de l’ensemble ;
+	\item $R(x)$ est une expression booléenne qui permet de restreindre le contenu de l’ensemble.
+\end{itemize}
+
+Autrement dit, on a $f(x) \in S$ si et seulement si $R(x)$ est \textbf{vrai}.
+
+\bigskip
+
+Voici quelques exemples d’ensembles définis par compréhension :
+
+\begin{itemize}
+	\item $A := \{ x \mid x \in \mathbb{N} \land 1 \leq x \leq 5 \}$, l’ensemble des nombres entiers entre 1 et 5 inclusivement ;
+	\item $B := \{ x \mid x \text{ est une voyelle} \}$, l’ensemble des voyelles de l’alphabet ;
+	\item $\mathbb{N}^* := \{ x \mid x \in \mathbb{N} \land x \neq 0 \}$, l’ensemble des \textbf{nombres naturels excluant le zéro} ;
+	\item $F := \{ 2x \mid x \in \mathbb{N}^* \}$, l’ensemble des nombres pairs positifs ;
+	\item $G := \{ 2^x \mid x \in \mathbb{N} \land x \leq 8 \}$, l’ensemble des puissances de 2 de 1 à 256 ;
+	\item $\mathbb{Z} := \{ x \mid x \in \mathbb{N} \lor -x \in \mathbb{N} \}$, l’ensemble des nombres relatifs ;
+	\item $\mathbb{Q} := \left\{ \dfrac{x}{y} \mid x \in \mathbb{Z},\ y \in \mathbb{N}^* \right\}$, l’ensemble des \textbf{nombres rationnels}.
+\end{itemize}
+
+\subsection{La cardinalité d'un ensemble}
+La cardinalité d’un ensemble correspond au nombre d’éléments qu’il contient. On
+note |S| la cardinalité de l’ensemble S. 
+
+\subsection{Opérateurs ensemblistes}
+Les opérateurs ensemblistes permettent de former de \textbf{nouveaux ensembles } à partir d’ensembles donnés, en appliquant des règles logiques simples. Ces opérations fondamentales incluent notamment le complément, l’intersection, l’union et la différence. Chacune d’elles correspond à une manière particulière de sélectionner ou d’exclure des éléments selon leur appartenance à un ou plusieurs ensembles.
+\begin{itemize}
+	\item Le \textbf{complément} ``$S^{c}$'' d’un ensemble $S$ contient tous les éléments qui n’appartiennent pas à l’ensemble $S$, étant donné un contexte bien défini (c’est-à-dire qu’on doit connaître la nature de l’ensemble universel $U$) ;
+	\item L’\textbf{intersection} ``$S \cap T$'' des deux ensembles $S$ et $T$ contient les éléments qui appartiennent à la fois à l’ensemble $S$ et à l’ensemble $T$ ;
+	\item L’\textbf{union} ``$S \cup T$'' des deux ensembles $S$ et $T$ contient les éléments qui appartiennent à l’ensemble $S$ ou à l’ensemble $T$ (ou encore aux deux ensembles simultanément) ;
+	\item La \textbf{différence} ``$S \setminus T$'' de l’ensemble $S$ par l’ensemble $T$ contient les éléments qui appartiennent à l’ensemble $S$, mais qui n’appartiennent pas à l’ensemble $T$.
+	\item \textbf{L’inclusion} “$T \subseteq S$” est évaluée à \textit{vrai} lorsque tous les éléments de l’ensemble $T$ appartiennent aussi à l’ensemble $S$. On dit que “l’ensemble $T$ est inclus dans l’ensemble $S$” ou que “l’ensemble $T$ est un sous-ensemble de l’ensemble $S$”.
+	\item \textbf{L’inclusion stricte} “$T \subset S$” est évaluée à \textit{vrai} lorsque tous les éléments de l’ensemble $T$ appartiennent aussi à l’ensemble $S$, mais que les deux ensembles ne sont pas égaux. On dit que “l’ensemble $T$ est strictement inclus dans l’ensemble $S$” ou que “l’ensemble $T$ est un sous-ensemble strict de l’ensemble $S$”.
+\end{itemize}
+
+\medskip
+
+Soit $S$ et $T$ des ensembles, alors :
+
+
+\medskip
+\begin{figure}[h!]
+	\centering
+	\begin{tabular}{cccc}
+		\includegraphics[width=0.22\textwidth]{images/complement.png} &
+		\includegraphics[width=0.22\textwidth]{images/intersection.png} &
+		\includegraphics[width=0.22\textwidth]{images/union.png} &
+		\includegraphics[width=0.22\textwidth]{images/difference.png} \\
+		(a) Complément $S^c$ & (b) Intersection $S \cap T$ & 
+		(c) Union $S \cup T$ & (d) Différence $S \setminus T$
+	\end{tabular}
+	\caption{Diagrammes de Venn des opérateurs ensemblistes. Pour chaque opérateur, la zone du diagramme coloriée en rouge correspond au nouvel ensemble obtenu.}
+\end{figure}
+
+\subsection{Ensemble puissance}
+
+\textbf{L’ensemble puissance} $\mathcal{P}(S)$ de l’ensemble $S$ contient tous les sous-ensembles possibles de l’ensemble $S$. Dans la définition ci-dessous, il faut bien comprendre que l’élément $E$ s’avère être un ensemble.
+
+\subsubsection{Définition de l’ensemble puissance}
+Soit $S$ un ensemble, alors :
+\[
+\mathcal{P}(S) \overset{\text{def}}{=} \{ E \mid E \subseteq S \}.
+\]
+
+Voici des exemples d’ensembles puissances :
+\begin{align*}
+	\mathcal{P}(\{1, 2, 3\}) &= \{ \emptyset, \{1\}, \{2\}, \{3\}, \{1,2\}, \{1,3\}, \{2,3\}, \{1,2,3\} \}, \\
+	\mathcal{P}(\{42\}) &= \{ \emptyset, \{42\} \}, \\
+	\mathcal{P}(\emptyset) &= \{ \emptyset \}.
+\end{align*}
+
+Remarquons que l’ensemble puissance de n’importe quel ensemble $S$ contient l’ensemble vide $\emptyset$ comme élément, parce que l’ensemble vide est nécessairement sous-ensemble de l’ensemble $S$. De même, l’ensemble puissance de l’ensemble vide n’est pas égal à l’ensemble vide ($\mathcal{P}(\emptyset) \ne \emptyset$). Il s’agit plutôt d’un ensemble contenant un élément : $|\mathcal{P}(\emptyset)| = |\{\emptyset\}| = 1$.
+
+\subsection{Priorité des opérateurs}
+
+La table 1.3 présente la priorité des opérateurs qui est utilisée lors de la construction d’une expression ensembliste. Un opérateur ayant une priorité élevée est évalué avant un opérateur ayant une priorité faible, à moins que l’usage de parenthèses indique un autre ordre d’évaluation.
+
+\vspace{0.3em}
+Insistons sur le fait que les opérateurs booléens possèdent une priorité plus faible que les opérateurs ensemblistes.
+
+\bigskip
+\bigskip
+\noindent
+\begin{minipage}{0.6\textwidth}
+	\begin{center}
+		\begin{tabular}{|c|c|}
+			\hline
+			\textbf{Symbole(s)} & \textbf{Nom(s)} \\
+			\hline
+			\begin{tabular}{c}
+				$S^{c}$ \\
+				$\setminus$ \\
+				$\cap \quad \cup$ \\
+				$\subseteq \quad \subset$ \\
+				$\in \quad =$
+			\end{tabular}
+			&
+			\begin{tabular}{l}
+				Complément \\
+				Différence \\
+				Intersection, Union \\
+				Inclusion, Inclusion stricte \\
+				Appartenance, Égalité
+			\end{tabular}
+			\\
+			\hline
+		\end{tabular}
+	\end{center}
+\end{minipage}%
+\hfill
+\begin{minipage}{0.35\textwidth}
+	\vspace{1.3cm}
+	\hspace{0.2cm} \textit{(priorité élevée)} \\[1.6em] 
+	
+	\vspace{5em}
+	\hspace{0.2cm} \textit{(priorité faible)}
+\end{minipage}
+
+\vspace{1em}
+Par exemple, les deux expressions suivantes sont équivalentes :
+
+\[
+A \subseteq B \cup C \Rightarrow e \in A \land (e \in T \lor e \in U)
+\]
+
+\[
+\Leftrightarrow \quad [A \subseteq (B \cup C)] \Rightarrow \left[(e \in A) \land \left((e \in T) \lor (e \in U)\right)\right].
+\]
+
+\newpage
+
+\subsection{Les statistiques descriptives}
+\subsubsection{Quelques définitions}
+\begin{itemize}
+	\item La \textbf{population} est l’ensemble de tous les individus (ou éléments) sur lesquels porte une étude statistique.
+	\item La \textbf{médiane} m est la valeur qui coupe la population en 2 parts égales pour laquelle $(X(i) \le m) \land (X(i) \ge m)$.
+	Si $Card(P)$ est impaire alors $m$ est la valeur $\dfrac{N+1}{2}$ sinon c'est la moyenne de la valeur $\dfrac{N}{2}$ et $\dfrac{N}{2}+1$
+	\item Les quartiles q1, q2 et q3 sont les valeurs qui coupent la population en 4 parts égales
+	\subitem $X(i) \le q_{1}$
+	\subitem $q_{1} \le X(i) \le q_{2}$
+	\subitem $q_{2} \le X(i) \le q_{3}$
+	\subitem $q_{3} \le X(i)$
+	\item Faire un \textbf{découpage en classes}, c'est donner un ensemble d'intervalles qui recouvrent l'ensemble de toutes les valeurs pouvant être prises par $X$.
+	\item Plus $\left| Cor(X,Y) \right|$ est proche de 1, plus les variables sont dites \textbf{corrélées}.
+	En particulier : 
+	\subitem Si $Cor(X, Y) = 0$, les variables sont \textbf{indépendantes}.
+	\subitem Si $|Cor(X,Y)| \le \dfrac{\sqrt{2}}{3} \approx 0.866$ on dit qu'il y a une corrélation faible.
+	\subitem Si $|Cor(X,Y)| > \dfrac{\sqrt{2}}{3} \approx 0.866$ on dit qu'il y a une corrélation forte.
+	\item On suppose qu'on a $n+1$ variables statistiques : $X_{1}, X_{2}, \dots, X_{n}$ et $Y$ définies sur une même population.
+	\medskip \newline
+	Faire la \textbf{régression linéaire multiple} de $Y$ en fonction de $X_{1}, X_{2}, \dots, X_{n}$ consiste à trouver les coefficients $a_{1}, a_{2}, \dots, a_{n}$ et $b$ tels que l'équation
+	\[
+	y = a_{1}x_{1} + a_{2}x_{2}, \dots, a_{n}x_{n}
+	\]
+	soit la meilleure approximation possible de la relation entre $Y$ et les variables $X_{1}, X_{2}, \dots, X_{n}$.
+	\medskip \newline
+	Les variables statistiques $X_{1}, X_{2}, \dots, X_{n}$ sont appelés les \textbf{variables explicatives}.
+	\medskip \newline
+	La variable statistique $Y$ est appelée la \textbf{variable endogène}.
+	\medskip \newline
+	Les coefficients $a_{1}, a_{2}, \dots, a_{n}$ et $b$ de l'équation trouvée sont appelés les \textbf{paramètres}.
+\end{itemize}
+
+\subsubsection{Quelques formules}
+\begin{itemize}[itemsep=2em]
+	\renewcommand\labelitemi{$\bullet$}
+	
+	\item $Card(P)$ est le nombre d'éléments dans la population dans cette exemple.
+	
+	\item Soit $X$ une variable statistique, $P$ sa population et $N$ l'effectif total.
+	La moyenne de $X$, notée $\overline{X}$, est la valeur :
+	\[
+	\overline{X} = \dfrac{1}{N}\sum_{k\in P} X(k)
+	\]
+	
+	\item Soit $X, Y$ deux séries statistiques sur une même population et $ a,b \in \R$ alors
+	\[
+	\overline{aX + bY} = a \overline{X} + b \overline{Y}
+	\]
+	\[
+	\overline{aX + b} = a\overline{X} + b
+	\]
+	
+	\item Soit $X$ une variable statistique de moyenne $\overline{X}$, alors on appelle \textbf{variance} de $X$ la valeur : 
+	\[
+	Var(X) = \dfrac{1}{N}\sum_{k\in P} (X(k) - \overline{X})^{2} = \overline{(X-\overline{X})^{2}}
+	\]
+	Et l'\textbf{écart type} de $X$ est 
+	\[
+	\sigma_{X} = \sqrt{Var(X)}
+	\]
+	
+	\item Soit $X$ une variable statistique de moyenne $\overline{X}$. On peut calculer la variance avec la formule de Koenig : 
+	\[
+	Var(X) = \overline{X^{2}} - \overline{X}^{2} = \left(\dfrac{1}{N}\sum_{k\in P}X(k)^{2} - \overline{X}^{2}\right)
+	\]
+	
+	\item Soit $X$ une variable statistique et $a,b \in \R$. Alors :
+	\[
+	Var(aX + b) = a^{2}Var(X) 
+	\]
+	\item \textbf{Fonction de répartition :} Soit $X$ une variable aléatoire.  
+	Sa fonction de répartition est définie par :
+	\[
+	F(x) = P(X \leq x)
+	\]
+	
+	\medskip
+	\textbf{Cas discret :} si $X$ prend les valeurs $x_1,\dots,x_n$ avec probabilités $p_1,\dots,p_n$, alors :
+	\[
+	F(x) = \sum_{\{i | x_{i} \le x\}} p_k
+	\]
+	\item Soit $n$, l'effectif de la classe $[x_{i},x_{i+1}]$, et $f_{i}$ sa fréquence.
+	 \[
+	 n_{i}^{c} = \dfrac{n_{i}}{\left|x_{i+1} - x_{i}\right|} \quad \text{et} \quad f_{i}^{c} = \dfrac{f_{i}}{\left|x_{i+1} - x_{i}\right|}
+	 \]
+	 $n_{i}^{c}$ est \textbf{l'effectif corrigé} de la i-ème classe.
+	 \newline
+	 $f_{i}^{c}$ est \textbf{la fréquence corrigé} de la i-ème classe.
+	 \item Soient $X$ et $Y$ des séries statistiques sur une même population $P$ d'effectif $N$.
+	 Alors la \textbf{covariance} de $X$ et $Y$ est la valeur : 
+	 \[
+	 Cov(X, Y) = \dfrac{1}{N}\sum_{k\in P}\left(\left(X(k) - \overline{X} \right) \times \left(Y(k) - \overline{Y} \right) \right)
+	 \]
+	 \item Soient $X$ et $Y$ des séries statistiques sur une même population $P$ d'effectif $N$.
+	 Alors on peut calculer leur \textbf{covariance} avec la 2ème formule de Koenig :
+	 \[
+	 Cov(X, Y) = \left(\dfrac{1}{N}\sum_{k \in P}X(k)  \times Y(k) \right) - \overline{X} \enspace \overline{Y} = \overline{XY} - \overline{X} \enspace \overline{Y}
+	 \]
+	 \item Soient $X$ et $Y$ des séries statistiques sur une même population $P$.
+	 \textbf{Le coefficient de corrélation} de $X$ et $Y$ est défini par :
+	 \[
+	 Cor(X,Y) = \dfrac{Cov(X, Y)}{\sigma_{X}\sigma_{Y}}
+	 \]
+	 \item Soient $X$ et $Y$ des séries statistiques sur une même population $P$.
+	 La droite d'ajustement linéaire de $Y$ en $X$ (c'est à dire avec $X$ en abscisse et $Y$ en ordonnée) a pour équation $y = ax + b$ avec :
+	 \[
+	 a = \dfrac{Cov(X,Y)}{Var(X)}, \quad b=\overline{Y} - a\overline{X}
+	 \]
+	 \item Pour chaque variable statistique $X$, on calcule la moyenne $\overline{X}$ et l'écart-type $\sigma(X)$ de la variable sur notre population, et pour chaque valeur $X(i)$ :
+	 \medskip
+	 \subitem \textbf{On centre} en soustrayant la moyenne de la variable : $X(i) - \overline{X}$
+	 \subitem \textbf{On réduit} en divisant le résultat par l'écart-type : $\dfrac{X(i) - \overline{X}}{\sigma(X)}$
+\end{itemize}
+
+\section{La cryptographie}
+\subsection{Quelques définitions}
+\begin{itemize}
+	\item $\mathcal{P}$ : espace des messages clairs,
+	\item $\mathcal{C}$ : espace des messages chiffrés,
+	\item $\mathcal{K}$ : espace des clés,
+	\item $\mathcal{E}$ : les fonctions de chiffrement,
+		\subitem ie : $\mathcal{E} = \{E_{k}, k\in\mathcal{K}\} \quad \text{avec} \quad E_{k}: \mathcal{P} \longrightarrow \mathcal{C}$
+	\item \textbf{$\mathcal{D}$} : espace de déchiffrement,
+		\subitem ie : $\mathcal{D} = \{D_{k}, k\in\mathcal{K}\} \quad \text{avec} \quad D_{k}: \mathcal{C} \longrightarrow \mathcal{P}$
+	\item Chaque clé $e \in \mathcal{K}$ est associée une clé $d \in \mathcal{K}$ telle que \textbf{$D_{d}(E_{e}(m)) = m$}
+	\item La clé privée : $\textbf{(p,q,d)}$
+		\subitem Deux grands nombres premiers \textbf{p} et \textbf{q}
+		\subitem Un nombre \textbf{d} premier avec $\textbf{(p-1)(q-1)}$
+	\item La clé publique : \textbf{(n,e)}
+		\subitem Calcul de \textbf{\boldmath $n = p \times q$}
+		\subitem Calcul de $e$ l'inverse de \textbf{\boldmath $d\pmod{(p-1)(q-1)}$}
+			\subsubitem \textbf{\boldmath $e \times d \equiv 1 \pmod{(p-1)(q-1)}$}
+		\subitem Calcul du chiffrement \textbf{\boldmath $c=m^{e}\pmod{(n)}$} où $m$ est le message clair.	
+\end{itemize}
+
+\subsection{Le cryptosystème DES}
+
+Le DES repose sur la \textbf{méthode de Feistel} :  
+le message est découpé en deux parties (gauche et droite) puis transformé
+au fil de plusieurs tours grâce à des clés successives.
+
+\begin{itemize}
+	\item On prend un message clair $M$ de 64 bits.
+	\item On le découpe en deux parties : $M = (G_0, D_0)$.
+	\item À chaque tour $i$ :
+	\[
+	\begin{cases}
+		G_i = D_{i-1} \\
+		D_i = G_{i-1} \oplus f(D_{i-1}, K_i)
+	\end{cases}
+	\]
+	où $K_i$ est la sous-clé du tour $i$ et $f$ une fonction non linéaire
+	(substitutions + permutations).
+	\item Après 16 tours, on obtient le message chiffré $C = (G_{16}, D_{16})$.
+	\item Le déchiffrement utilise le même procédé mais en appliquant les clés
+	dans l'ordre inverse.
+\end{itemize}
+
+
+\subsubsection{Petit exemple illustratif}
+
+\begin{figure}
+	\includegraphics[width=0.7\linewidth]{images/crypto}
+	\caption{}
+	\label{fig:crypto}
+\end{figure}
+
+Supposons que l’on veuille chiffrer le message :
+\[
+M = [1\;2\;3\;4\;5\;6\;7\;8]
+\]
+avec la clé $C = [2\;5\;1\;2]$.
+
+\begin{enumerate}
+	\item \textbf{Initialisation :} on sépare $M$ en deux parties $(G_0, D_0)$ = ([1 2 3 4], [5 6 7 8]).
+	\item \textbf{1er tour :}
+	\begin{itemize}
+		\item On échange $G_0$ et $D_0$. ($D_0$, $G_0$) = ([5 6 7 8], [1 2 3 4])
+		\item On applique une permutation circulaire des chiffres de $D_0$. $D_0$ = [6 7 8 5]
+		\item On ajoute la clé $C$ à $D_0$ pour obtenir le nouveau message $M_1$. $D_0$ + C = [8 12 9 7]
+	\end{itemize}
+	\item \textbf{2e tour :} on recommence le même processus pour obtenir $M_2$.
+\end{enumerate}
+
+\newpage
+
+\section{Le raisonnement par l’absurde}
+
+Le raisonnement par l’absurde (ou \textit{réduction à l’absurde}) consiste à 
+démontrer une proposition $P$ en supposant sa négation $\lnot P$, puis en 
+montrant que cette hypothèse conduit à une contradiction.  
+Ainsi, $\lnot P$ est impossible, donc $P$ est vraie.
+
+\subsection{Exemple}
+
+On veut montrer que $\sqrt{2}$ n’est pas un nombre rationnel (irrationnel).
+
+\begin{proof}
+	\begin{enumerate}
+		\item Supposons par l’absurde que $\sqrt{2}$ est rationnel.  
+		Alors il existe deux entiers relatifs $p, q \in \mathbb{Z}$ avec $q \neq 0$ 
+		tels que :
+		\[
+		\sqrt{2} = \frac{p}{q}, \quad \text{et } \gcd(p,q) = 1
+		\]
+		(la fraction est supposée irréductible).
+		
+		\item On élève au carré :
+		\[
+		2 = \frac{p^2}{q^2} \quad \Longrightarrow \quad p^2 = 2q^2.
+		\]
+		Donc $p^2$ est pair, et par conséquent $p$ est pair.  
+		On peut donc écrire $p = 2k$ pour un certain $k \in \mathbb{Z}$.
+		
+		\item En remplaçant :
+		\[
+		p^2 = (2k)^2 = 4k^2 = 2q^2 \quad \Longrightarrow \quad q^2 = 2k^2.
+		\]
+		Donc $q^2$ est pair, et donc $q$ est pair.
+		
+		\item Ainsi $p$ et $q$ sont tous deux pairs, ce qui contredit l’hypothèse 
+		que $\frac{p}{q}$ est irréductible.
+	\end{enumerate}
+	
+	On obtient une contradiction : $\sqrt{2}$ ne peut pas être rationnel.  
+	Donc $\sqrt{2}$ est \textbf{irrationnel}.
+\end{proof}
+
+\section{Raisonnement par récurrence}
+\theoremstyle{definition}
+\newtheorem{definition}{Définition}
+\theoremstyle{plain}
+\newtheorem{proposition}{Proposition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remarque}
+
+\begin{definition}
+	Le \emph{raisonnement par récurrence} est une méthode de preuve pour établir qu'une propriété $P(n)$ est vraie pour tout entier $n\geq n_0$. Il comporte classiquement trois étapes :
+	\begin{enumerate}
+		\item \textbf{Initialisation} : vérifier que $P(n_0)$ est vraie.
+		\item \textbf{Hypothèse de récurrence} : supposer que $P(k)$ est vraie pour un entier arbitraire $k\ge n_0$.
+		\item \textbf{Hérédité} : sous cette hypothèse, démontrer que $P(k+1)$ est vraie.
+	\end{enumerate}
+	Si ces étapes sont réalisées, on conclut que $P(n)$ est vraie pour tout $n\ge n_0$.
+\end{definition}
+
+\bigskip
+
+\begin{proposition}
+	Pour tout entier $n\ge 1$,
+	\[
+	1+2+\cdots + n = \frac{n(n+1)}{2}.
+	\]
+\end{proposition}
+
+\begin{proof}
+	Soit $P(n)$ : « $1+2+\cdots+n = \dfrac{n(n+1)}{2}$ ».
+	
+	\textbf{Initialisation.} Pour $n=1$ on a $1 = \dfrac{1\cdot(1+1)}{2} = 1$. Donc $P(1)$ est vraie.
+	
+	\textbf{Hypothèse de récurrence.} Supposons qu'il existe un $k\ge1$ tel que $P(k)$ est vraie, c'est-à-dire que
+	\[
+	1+2+\cdots + k = \frac{k(k+1)}{2}.
+	\]
+	
+	\textbf{Hérédité.} On montre $P(k+1)$. En ajoutant $k+1$ des deux côtés de l'égalité de l'hypothèse :
+	\[
+	1+2+\cdots + k + (k+1) = \frac{k(k+1)}{2} + (k+1).
+	\]
+	Factorisons la droite :
+	\[
+	\frac{k(k+1)}{2} + (k+1) = \frac{k(k+1) + 2(k+1)}{2} = \frac{(k+1)(k+2)}{2}.
+	\]
+	Donc
+	\[
+	1+2+\cdots + k + (k+1) = \frac{(k+1)(k+2)}{2},
+	\]
+	ce qui est exactement $P(k+1)$. L'hérédité est établie.
+	
+	Par le principe de récurrence, $P(n)$ est vraie pour tout entier $n\ge1$.
+\end{proof}
+
+\begin{remark}
+	On peut adapter la méthode à des récurrences fortes (où l'on suppose la propriété sur tous les entiers jusqu'à $k$) ou à des indices de départ différents (par exemple $n_0=0$). Toujours bien préciser l'initialisation et l'hérédité.
+\end{remark}
+
+\newpage
+\maketitle
+
+\section{Les matrices}
+
+Une matrice $A$ de taille $m \times n$ est un tableau de nombres :
+
+\[
+A =
+\begin{pmatrix}
+	a_{11} & a_{12} & \dots & a_{1n} \\
+	a_{21} & a_{22} & \dots & a_{2n} \\
+	\vdots & \vdots & \ddots & \vdots \\
+	a_{m1} & a_{m2} & \dots & a_{mn}
+\end{pmatrix}
+\]
+
+On note $A \in M_{m,n}(\mathbb{K})$.
+
+\subsection{Addition de matrices}
+
+Deux matrices de même taille peuvent être additionnées :
+
+\[
+(A+B)_{ij} = a_{ij} + b_{ij}
+\]
+
+Exemple :
+
+\[
+\begin{pmatrix}
+	1 & 2 \\
+	3 & 4
+\end{pmatrix}
++
+\begin{pmatrix}
+	5 & 6 \\
+	7 & 8
+\end{pmatrix}
+=
+\begin{pmatrix}
+	6 & 8 \\
+	10 & 12
+\end{pmatrix}
+\]
+
+\subsection{Multiplication par un scalaire}
+
+\[
+(\lambda A)_{ij} = \lambda a_{ij}
+\]
+
+Exemple :
+
+\[
+2
+\begin{pmatrix}
+	1 & 3 \\
+	2 & 4
+\end{pmatrix}
+=
+\begin{pmatrix}
+	2 & 6 \\
+	4 & 8
+\end{pmatrix}
+\]
+
+\subsection{Multiplication de matrices}
+
+Si $A \in M_{m,n}$ et $B \in M_{n,p}$ :
+
+\[
+(AB)_{ij} = \sum_{k=1}^{n} a_{ik} b_{kj}
+\]
+
+Exemple :
+
+\[
+\begin{pmatrix}
+	1 & 2 \\
+	3 & 4
+\end{pmatrix}
+\begin{pmatrix}
+	5 & 6 \\
+	7 & 8
+\end{pmatrix}
+=
+\begin{pmatrix}
+	19 & 22 \\
+	43 & 50
+\end{pmatrix}
+\]
+
+\subsection{Puissance d'une matrice}
+
+Pour une matrice carrée :
+
+\[
+A^n = A \times A \times \dots \times A
+\]
+
+Exemple :
+
+\[
+A^2 = A \cdot A
+\]
+
+\subsection{Transposée}
+
+La transposée échange lignes et colonnes :
+
+\[
+(A^T)_{ij} = a_{ji}
+\]
+
+Exemple :
+
+\[
+A =
+\begin{pmatrix}
+	1 & 2 & 3 \\
+	4 & 5 & 6
+\end{pmatrix}
+\quad
+A^T =
+\begin{pmatrix}
+	1 & 4 \\
+	2 & 5 \\
+	3 & 6
+\end{pmatrix}
+\]
+
+\subsection{Matrice identité}
+
+La matrice identité $I_n$ :
+
+\[
+I_n =
+\begin{pmatrix}
+	1 & 0 & \dots & 0 \\
+	0 & 1 & \dots & 0 \\
+	\vdots & \vdots & \ddots & \vdots \\
+	0 & 0 & \dots & 1
+\end{pmatrix}
+\]
+
+Propriété :
+
+\[
+AI_n = I_nA = A
+\]
+
+\subsection{Matrice de transvection}
+
+Ajoute un multiple d'une ligne à une autre.
+
+\[
+T_{i,j}(\lambda) =
+I + \lambda E_{ij}
+\]
+
+Exemple :
+
+\[
+T_{2,1}(\lambda) =
+\begin{pmatrix}
+	1 & 0 & 0 \\
+	\lambda & 1 & 0 \\
+	0 & 0 & 1
+\end{pmatrix}
+\]
+
+Effet :
+
+\[
+L_2 \leftarrow L_2 + \lambda L_1
+\]
+
+\subsection{Matrice de dilatation}
+
+Multiplie une ligne par un scalaire.
+
+\[
+D_i(\lambda) =
+\begin{pmatrix}
+	1 & 0 & 0 \\
+	0 & \lambda & 0 \\
+	0 & 0 & 1
+\end{pmatrix}
+\]
+
+Effet :
+
+\[
+L_i \leftarrow \lambda L_i
+\]
+
+\subsection{Matrice de permutation}
+
+Échange deux lignes.
+
+\[
+P_{i,j} =
+\begin{pmatrix}
+	1 & 0 & 0 \\
+	0 & 0 & 1 \\
+	0 & 1 & 0
+\end{pmatrix}
+\]
+
+Effet :
+
+\[
+L_i \leftrightarrow L_j
+\]
+
+\subsection{Inverse d'une matrice}
+
+Une matrice $A$ est inversible s'il existe $A^{-1}$ tel que :
+
+\[
+AA^{-1} = A^{-1}A = I
+\]
+
+Pour une matrice $2 \times 2$ :
+
+\[
+A =
+\begin{pmatrix}
+	a & b \\
+	c & d
+\end{pmatrix}
+\]
+
+\[
+A^{-1} =
+\frac{1}{ad-bc}
+\begin{pmatrix}
+	d & -b \\
+	-c & a
+\end{pmatrix}
+\]
+
+si $ad-bc \neq 0$.
+
+\subsection{Déterminant}
+
+Pour une matrice $2 \times 2$ :
+
+\[
+\det(A) = ad - bc
+\]
+
+Pour une matrice $3 \times 3$ :
+
+\[
+\begin{vmatrix}
+	a & b & c \\
+	d & e & f \\
+	g & h & i
+\end{vmatrix}
+=
+a(ei - fh) - b(di - fg) + c(dh - eg)
+\]
+
+\subsection{Trace}
+
+La trace est la somme des éléments diagonaux :
+
+\[
+\text{Tr}(A) = \sum_{i=1}^{n} a_{ii}
+\]
+
+\subsection{Rang d'une matrice}
+
+Le rang est le nombre maximal de lignes (ou colonnes) linéairement indépendantes.
+
+
+\subsection{Matrice diagonale}
+
+\[
+D =
+\begin{pmatrix}
+	\lambda_1 & 0 & 0 \\
+	0 & \lambda_2 & 0 \\
+	0 & 0 & \lambda_3
+\end{pmatrix}
+\]
+
+\subsection{Matrice symétrique}
+
+\[
+A^T = A
+\]
+
+\subsection{Matrice antisymétrique}
+
+Une matrice $A$ est antisymétrique si :
+
+\[
+A^T = -A
+\]
+
+Cela implique :
+
+\[
+a_{ij} = -a_{ji}
+\]
+
+et
+
+\[
+a_{ii}=0
+\]
+
+\textbf{Exemple :}
+
+\[
+A =
+\begin{pmatrix}
+	0 & 2 & -1 \\
+	-2 & 0 & 3 \\
+	1 & -3 & 0
+\end{pmatrix}
+\]
+
+Calcul de la transposée :
+
+\[
+A^T =
+\begin{pmatrix}
+	0 & -2 & 1 \\
+	2 & 0 & -3 \\
+	-1 & 3 & 0
+\end{pmatrix}
+\]
+
+On vérifie que :
+
+\[
+A^T = -A
+\]
+
+\subsection{Diagonalisation}
+
+Une matrice est diagonalisable si :
+
+\[
+A = PDP^{-1}
+\]
+
+où $D$ est diagonale et contient les valeurs propres.
+
+\subsection{Valeurs propres}
+
+\[
+\det(A - \lambda I) = 0
+\]
+
+Les solutions $\lambda$ sont les valeurs propres.
+
+\subsection{Vecteurs propres}
+
+\begin{align}
+	A v &= \lambda v \\
+	Av - \lambda Iv &= 0 \\
+	v(A - \lambda I) &= 0
+\end{align}
+
+\textbf{Exemple :}
+
+Soit
+
+\[
+A =
+\begin{pmatrix}
+	2 & 1 \\
+	1 & 2
+\end{pmatrix}
+\]
+
+\textbf{Calcul des valeurs propres :}
+
+\[
+A-\lambda I =
+\begin{pmatrix}
+	2-\lambda & 1 \\
+	1 & 2-\lambda
+\end{pmatrix}
+\]
+
+\[
+\det(A-\lambda I) =
+(2-\lambda)^2 -1
+\]
+
+\[
+= \lambda^2 -4\lambda +3
+\]
+
+\[
+(\lambda-1)(\lambda-3)=0
+\]
+
+Donc
+
+\[
+\lambda_1=1
+\quad
+\lambda_2=3
+\]
+
+\textbf{Vecteurs propres :}
+
+Pour $\lambda=1$
+
+\[
+(A-I)v=0
+\]
+
+Un vecteur propre est
+
+\[
+v=
+\begin{pmatrix}
+	1\\
+	-1
+\end{pmatrix}
+\]
+
+Pour $\lambda=3$
+
+\[
+(A-3I)v=0
+\]
+
+Un vecteur propre est
+
+\[
+v=
+\begin{pmatrix}
+	1\\
+	1
+\end{pmatrix}
+\]
+
+\newpage
+
+\section{Bases de la théorie des graphes}
+
+\subsection{Définition d'un graphe}
+
+Un graphe est un couple :
+
+\[
+G = (V,E)
+\]
+
+où :
+
+\begin{itemize}
+	\item $V$ est l'ensemble des sommets (ou nœuds)
+	\item $E$ est l'ensemble des arêtes reliant les sommets
+\end{itemize}
+
+Exemple :
+
+\[
+V = \{1,2,3,4\}
+\]
+
+\[
+E = \{(1,2),(1,3),(2,4),(3,4)\}
+\]
+
+\subsection{Types de graphes}
+
+\subsubsection{Graphe non orienté}
+
+Les arêtes n'ont pas de direction :
+
+\[
+(1,2) = (2,1)
+\]
+
+\subsubsection{Graphe orienté}
+
+Les arêtes ont une direction :
+
+\[
+(1,2) \neq (2,1)
+\]
+
+On les appelle aussi \textbf{arcs}.
+
+\subsubsection{Graphe simple}
+
+Un graphe simple :
+
+\begin{itemize}
+	\item ne possède pas de boucles
+	\item ne possède pas d'arêtes multiples
+\end{itemize}
+
+\subsubsection{Multigraphe}
+
+Peut contenir plusieurs arêtes entre deux sommets.
+
+\subsection{Degré d'un sommet}
+
+Le degré d'un sommet est le nombre d'arêtes incidentes à ce sommet.
+
+On note :
+
+\[
+deg(v)
+\]
+
+Exemple :
+
+si un sommet est relié à 3 autres sommets :
+
+\[
+deg(v)=3
+\]
+
+\subsection{Somme des degrés}
+
+Dans un graphe non orienté :
+
+\[
+\sum_{v \in V} deg(v) = 2|E|
+\]
+
+Chaque arête est comptée deux fois.
+
+\subsection{Chemins}
+
+Un chemin est une suite de sommets :
+
+\[
+v_1, v_2, \dots, v_k
+\]
+
+telle que chaque paire consécutive est reliée par une arête.
+
+\subsection{Cycle}
+
+Un cycle est un chemin fermé :
+
+\[
+v_1 = v_k
+\]
+
+Exemple :
+
+\[
+1 \rightarrow 2 \rightarrow 3 \rightarrow 1
+\]
+
+\subsection{Graphe connexe}
+
+Un graphe est connexe si :
+
+\[
+\forall u,v \in V
+\]
+
+il existe un chemin reliant $u$ et $v$.
+
+\subsection{Composantes connexes}
+
+Une composante connexe est une partie du graphe dans laquelle tous les sommets sont reliés.
+
+\subsection{Matrice d'adjacence}
+
+Pour un graphe avec $n$ sommets, la matrice d'adjacence est :
+
+\[
+A = (a_{ij})
+\]
+
+où
+
+\[
+a_{ij} =
+\begin{cases}
+	1 & \text{si il existe une arête entre } i \text{ et } j \\
+	0 & \text{sinon}
+\end{cases}
+\]
+
+Exemple :
+
+\[
+A =
+\begin{pmatrix}
+	0 & 1 & 1 \\
+	1 & 0 & 0 \\
+	1 & 0 & 0
+\end{pmatrix}
+\]
+
+\subsection{Matrice d'incidence}
+
+La matrice d'incidence relie sommets et arêtes.
+
+Soit un graphe avec $n$ sommets et $m$ arêtes.
+
+La matrice d'incidence est :
+
+\[
+B = (b_{ij}) \in M_{n,m}
+\]
+
+où
+
+\[
+b_{ij} =
+\begin{cases}
+	1 & \text{si le sommet } i \text{ est incident à l'arête } j \\
+	0 & \text{sinon}
+\end{cases}
+\]
+
+\subsection{Graphe orienté}
+
+Dans un graphe orienté :
+
+\begin{itemize}
+	\item degré entrant : $deg^{-}(v)$
+	\item degré sortant : $deg^{+}(v)$
+\end{itemize}
+
+\subsection{Arbres}
+
+Un arbre est un graphe :
+
+\begin{itemize}
+	\item connexe
+	\item sans cycle
+\end{itemize}
+
+Propriété fondamentale :
+
+Si un arbre possède $n$ sommets, alors :
+
+\[
+|E| = n-1
+\]
+
+\subsection{Arbre couvrant}
+
+Un arbre couvrant est un sous-graphe :
+
+\begin{itemize}
+	\item qui contient tous les sommets
+	\item qui est un arbre
+\end{itemize}
+
+\subsection{Distance dans un graphe}
+
+La distance entre deux sommets est la longueur du plus court chemin :
+
+\[
+d(u,v)
+\]
+
+\subsection{Diamètre d'un graphe}
+
+Le diamètre est la distance maximale entre deux sommets :
+
+\[
+diam(G) = \max_{u,v \in V} d(u,v)
+\]
+
+\subsection{Graphe complet}
+
+Un graphe complet est un graphe simple dans lequel chaque paire de sommets distincts est reliée par une arête.
+
+On le note :
+
+\[
+K_n
+\]
+
+Nombre d'arêtes :
+
+\[
+|E| = \frac{n(n-1)}{2}
+\]
+
+\subsection{Graphe biparti}
+
+Un graphe est biparti si l'ensemble des sommets peut être séparé en deux ensembles disjoints :
+
+\[
+V = V_1 \cup V_2
+\]
+
+avec
+
+\[
+V_1 \cap V_2 = \emptyset
+\]
+
+et toutes les arêtes relient un sommet de $V_1$ à un sommet de $V_2$.
+
+\subsubsection{Propriété}
+
+Un graphe est biparti si et seulement s'il ne contient aucun cycle de longueur impaire.
+
+On considère le graphe suivant :
+
+\[
+V_1 = \{1,2\}, \quad V_2 = \{3,4,5\}
+\]
+Il ne faut pas que des sommets soient reliés avec une arrêtes dans le même ensemble
+
+Les arêtes sont :
+
+\[
+E = \{ (1,3), (1,4), (2,4), (2,5) \}
+\]
+
+\subsubsection{Propriété}
+
+Un graphe est biparti si et seulement s'il ne contient aucun cycle de longueur impaire.
+
+\subsection{Graphe biparti complet}
+
+Noté :
+
+\[
+K_{m,n}
+\]
+
+Chaque sommet de $V_1$ est relié à tous les sommets de $V_2$.
+
+\subsection{Chemin eulérien}
+
+Un chemin eulérien passe une seule fois par chaque arête.
+
+Condition :
+
+\begin{itemize}
+	\item 0 ou 2 sommets de degré impair
+\end{itemize}
+
+\subsection{Cycle eulérien}
+
+Un cycle eulérien passe une seule fois par chaque arête et revient au sommet initial.
+
+Condition :
+
+\begin{itemize}
+	\item tous les sommets ont un degré pair
+\end{itemize}
+
+\subsection{Chemin hamiltonien}
+
+Un chemin hamiltonien passe une seule fois par chaque sommet.
+
+\subsection{Cycle hamiltonien}
+
+Un cycle hamiltonien passe une seule fois par chaque sommet et revient au départ.
+
+\newpage
+
+\section{Sommes}
+
+\subsection{Linéarité}
+
+\[
+\sum_{i=1}^{n} (a u_i + b v_i)
+=
+a\sum_{i=1}^{n} u_i + b\sum_{i=1}^{n} v_i
+\]
+
+\subsection{Somme d'une constante}
+
+\[
+\sum_{i=1}^{n} c = nc
+\]
+
+\subsection{Changement d'indice}
+
+Le changement d'indice consiste à remplacer l'indice de sommation par une
+nouvelle variable afin de simplifier l'expression.
+
+Si l'on pose :
+
+\[
+j = i + k
+\]
+
+alors
+
+\[
+\sum_{i=a}^{b} u_{i+k}
+=
+\sum_{j=a+k}^{b+k} u_j
+\]
+
+\subsubsection{Exemple}
+
+\[
+\sum_{i=1}^{n} (i+2)
+\]
+
+On pose :
+
+\[
+j = i+2
+\]
+
+Lorsque \(i=1\), alors \(j=3\)
+
+Lorsque \(i=n\), alors \(j=n+2\)
+
+Donc :
+
+\[
+\sum_{i=1}^{n} (i+2)
+=
+\sum_{j=3}^{n+2} j
+\]
+
+\subsubsection{Exemple avec décalage}
+
+\[
+\sum_{i=2}^{n+1} u_i
+\]
+
+On pose :
+
+\[
+j = i-1
+\]
+
+Donc
+
+\[
+\sum_{i=2}^{n+1} u_i
+=
+\sum_{j=1}^{n} u_{j+1}
+\]
+
+\subsection{Somme télescopique}
+
+Une somme est dite télescopique lorsque les termes se simplifient
+successivement.
+
+Forme générale :
+
+\[
+\sum_{i=1}^{n} (u_{i+1} - u_i)
+\]
+
+Développement :
+
+\[
+(u_2-u_1) + (u_3-u_2) + (u_4-u_3) + \dots + (u_{n+1}-u_n)
+\]
+
+Tous les termes intermédiaires se simplifient :
+
+\[
+= -u_1 + u_2 - u_2 + u_3 - u_3 + \dots - u_n + u_{n+1}
+\]
+
+Donc :
+
+\[
+\sum_{i=1}^{n} (u_{i+1} - u_i)
+=
+u_{n+1} - u_1
+\]
+
+\subsubsection{Exemple}
+
+\[
+\sum_{i=1}^{n}
+\left(
+\frac{1}{i} - \frac{1}{i+1}
+\right)
+\]
+
+Développement :
+
+\[
+(1-\frac12) + (\frac12-\frac13) + (\frac13-\frac14) + \dots
+\]
+
+Tous les termes se simplifient :
+
+\[
+= 1 - \frac{1}{n+1}
+\]
+
+\subsection{Formules fondamentales}
+
+Somme des entiers :
+
+\[
+\sum_{i=1}^{n} i = \frac{n(n+1)}{2}
+\]
+
+Somme des carrés :
+
+\[
+\sum_{i=1}^{n} i^2 =
+\frac{n(n+1)(2n+1)}{6}
+\]
+
+Somme des cubes :
+
+\[
+\sum_{i=1}^{n} i^3 =
+\left(\frac{n(n+1)}{2}\right)^2
+\]
+
+\subsection{Somme géométrique}
+
+\[
+\sum_{i=0}^{n} q^i =
+\frac{1-q^{n+1}}{1-q}
+\quad (q\neq1)
+\]
+
+\subsection{Somme d'une suite arithmétique}
+
+\[
+\sum_{i=1}^{n} (a+(i-1)r)
+=
+\frac{n}{2}(2a+(n-1)r)
+\]
+
+\subsection{Séparation de sommes}
+
+Une somme peut être séparée en plusieurs parties.
+
+\subsubsection{Séparation d'un intervalle}
+
+\[
+\sum_{i=1}^{n+m} u_i
+=
+\sum_{i=1}^{n} u_i
++
+\sum_{i=n+1}^{n+m} u_i
+\]
+
+\subsubsection{Exemple}
+
+\[
+\sum_{i=1}^{10} i
+=
+\sum_{i=1}^{5} i
++
+\sum_{i=6}^{10} i
+\]
+
+\[
+=
+(1+2+3+4+5)
++
+(6+7+8+9+10)
+\]
+
+\subsubsection{Séparation d'une somme}
+
+\[
+\sum_{i=1}^{n} (u_i + v_i)
+=
+\sum_{i=1}^{n} u_i
++
+\sum_{i=1}^{n} v_i
+\]
+
+\subsubsection{Exemple}
+
+\[
+\sum_{i=1}^{n} (i+i^2)
+=
+\sum_{i=1}^{n} i
++
+\sum_{i=1}^{n} i^2
+\]
+
+\[
+=
+\frac{n(n+1)}{2}
++
+\frac{n(n+1)(2n+1)}{6}
+\]
+
+\newpage
+
+\section{Produits}
+
+\subsection{Produit d'une constante}
+
+\[
+\prod_{i=1}^{n} c = c^n
+\]
+
+\subsection{Produit de puissances}
+
+\[
+\prod_{i=1}^{n} a_i^k =
+\left(\prod_{i=1}^{n} a_i\right)^k
+\]
+
+\subsection{Factorielle}
+
+\[
+n! = \prod_{i=1}^{n} i
+\]
+
+Propriété :
+
+\[
+(n+1)! = (n+1)n!
+\]
+
+\subsection{Double factorielle}
+
+La double factorielle est définie par :
+
+\[
+n!! =
+\begin{cases}
+	n(n-2)(n-4)\dots 2 & \text{si } n \text{ est pair}\\
+	n(n-2)(n-4)\dots 1 & \text{si } n \text{ est impair}
+\end{cases}
+\]
+
+\subsubsection{Exemples}
+
+\[
+8!! = 8 \times 6 \times 4 \times 2 = 384
+\]
+
+\[
+7!! = 7 \times 5 \times 3 \times 1 = 105
+\]
+
+\subsubsection{Relations avec la factorielle}
+
+Si \(n\) est pair :
+
+\[
+(2n)!! = 2^n n!
+\]
+
+Si \(n\) est impair :
+
+\[
+(2n-1)!! = \frac{(2n)!}{2^n n!}
+\]
+
+\subsubsection{Exemple}
+
+\[
+6!! = 6 \times 4 \times 2
+\]
+
+Or
+
+\[
+6!! = 2^3 \times 3! = 8 \times 6 = 48
+\]
+
+\subsection{Produit géométrique}
+
+\[
+\prod_{i=0}^{n} q^i =
+q^{\frac{n(n+1)}{2}}
+\]
+
+\subsection{Produit télescopique}
+
+Un produit est dit télescopique lorsque les termes se simplifient
+successivement.
+
+Forme générale :
+
+\[
+\prod_{i=1}^{n} \frac{a_{i+1}}{a_i}
+\]
+
+Développement :
+
+\[
+\frac{a_2}{a_1}
+\times
+\frac{a_3}{a_2}
+\times
+\frac{a_4}{a_3}
+\times
+\dots
+\times
+\frac{a_{n+1}}{a_n}
+\]
+
+Les termes intermédiaires se simplifient :
+
+\[
+=
+\frac{a_{n+1}}{a_1}
+\]
+
+\subsubsection{Exemple}
+
+\[
+\prod_{i=1}^{n} \frac{i+1}{i}
+\]
+
+Développement :
+
+\[
+\frac{2}{1}
+\times
+\frac{3}{2}
+\times
+\frac{4}{3}
+\times
+\dots
+\times
+\frac{n+1}{n}
+\]
+
+\[
+=
+\frac{
+	2 \times 3 \times 4 \times \dots \times (n+1)
+}{
+	1 \times 2 \times 3 \times \dots \times n
+}
+\]
+
+Simplification :
+
+\[
+= n+1
+\]
+
+\subsection{Lien somme / produit}
+
+\[
+\ln\left(\prod_{i=1}^{n} a_i\right)
+=
+\sum_{i=1}^{n} \ln(a_i)
+\]
+
+\subsection{Produit d'une suite arithmétique}
+
+On considère une suite arithmétique :
+
+\[
+u_i = a + (i-1)r
+\]
+
+Le produit des \(n\) premiers termes est :
+
+\[
+\prod_{i=1}^{n} (a+(i-1)r)
+\]
+
+Il n'existe pas de formule simple équivalente à celle des sommes.
+Le produit s'écrit généralement sous forme développée :
+
+\[
+a(a+r)(a+2r)\dots(a+(n-1)r)
+\]
+
+\subsubsection{Factorisation}
+
+On peut factoriser \(r\) :
+
+\[
+a+(i-1)r
+=
+r\left(\frac{a}{r}+i-1\right)
+\]
+
+Donc :
+
+\[
+\prod_{i=1}^{n} (a+(i-1)r)
+=
+r^n
+\prod_{i=1}^{n}
+\left(\frac{a}{r}+i-1\right)
+\]
+
+Cette écriture permet souvent de relier le produit à une factorielle.
+
+\subsubsection{Cas particulier : factorielle}
+
+Si :
+
+\[
+a=1 \quad \text{et} \quad r=1
+\]
+
+alors
+
+\[
+\prod_{i=1}^{n} i = n!
+\]
+
+\subsubsection{Cas d'une suite d'entiers consécutifs}
+
+Si le produit porte sur des entiers consécutifs :
+
+\[
+k(k+1)(k+2)\dots(k+n-1)
+\]
+
+alors :
+
+\[
+k(k+1)\dots(k+n-1)
+=
+\frac{(k+n-1)!}{(k-1)!}
+\]
+
+\subsubsection{Exemple}
+
+\[
+3 \times 4 \times 5 \times 6
+\]
+
+\[
+=
+\frac{6!}{2!}
+\]
+
+\[
+=
+\frac{720}{2}=360
+\]
+
+\end{document}
